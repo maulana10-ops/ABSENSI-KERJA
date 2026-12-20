@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#4f46e5">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Absensi Kerja Pro</title>
+    <title>Absensi Kehadiran Kerja</title>
 
     <!-- Google Fonts: Plus Jakarta Sans & Space Mono -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -429,6 +429,20 @@
         }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
+                .app-footer {
+            text-align: center;
+            padding: 14px 16px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            letter-spacing: 0.02em;
+            margin-top: 4px;
+        }
+        .app-footer strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
         .mobile-nav, .editor-backdrop { display: none; }
 
         @media (max-width: 1120px) {
@@ -503,7 +517,7 @@
             <div class="brand-icon">
                 <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
             </div>
-            <div class="brand-name">Absensi Kerja <span>Pro Dashboard</span></div>
+            <div class="brand-name">Absensi Kehadiran <span>Kerja</span></div>
         </div>
 
         <nav class="nav-menu">
@@ -542,9 +556,9 @@
         </nav>
 
         <div class="profile-card" onclick="openAccountModal()" title="Akun & Profil">
-            <div class="avatar" id="sidebarAvatar">AM</div>
+            <div class="avatar" id="sidebarAvatar">-</div>
             <div class="profile-info">
-                <div class="profile-name" id="sidebarName">Adrian Maulana</div>
+                <div class="profile-name" id="sidebarName">-</div>
                 <div class="profile-role" id="sidebarRole">Wajib Login Google</div>
             </div>
         </div>
@@ -554,7 +568,7 @@
         <header class="topbar glass">
             <div>
                 <div class="topbar-eyebrow">Daftar / Kehadiran Kerja</div>
-                <div class="topbar-title">Absensi Kerja <em>Pro</em></div>
+                <div class="topbar-title">Absensi Kehadiran <em>Kerja</em></div>
             </div>
             <div class="topbar-right">
                 <div class="sync-pill offline" id="syncStatus" onclick="openAccountModal()" title="Status sinkronisasi Google Cloud">
@@ -725,6 +739,9 @@
                 </section>
             </div>
         </div>
+        <footer class="app-footer glass">
+            &copy; <span id="footerYear">2026</span> <strong>AdrianMaulana</strong> &mdash; Absensi Kehadiran Kerja
+        </footer>
     </main>
 </div>
 
@@ -732,7 +749,7 @@
     <div class="ps-head">
         <div>
             <div class="ps-title">SLIP GAJI KARYAWAN</div>
-            <div class="ps-sub">Absensi Kerja Pro - Dokumen Resmi</div>
+            <div class="ps-sub">Absensi Kehadiran Kerja - Dokumen Resmi</div>
         </div>
         <div class="ps-sub" id="psPeriode">-</div>
     </div>
@@ -918,7 +935,7 @@
             </div>
             <div id="googleSignedInView" style="display:none;">
                 <div class="google-user-row">
-                    <div class="google-avatar" id="googleUserAvatar">AM</div>
+                    <div class="google-avatar" id="googleUserAvatar">-</div>
                     <div class="google-user-meta">
                         <div class="google-user-name" id="googleUserName">-</div>
                         <div class="google-user-email" id="googleUserEmail">-</div>
@@ -957,7 +974,7 @@
     const monthsName      = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
     const monthsShort     = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agt","Sep","Okt","Nov","Des"];
     const daysName        = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-    const DEFAULT_PROFILE = { name: "Adrian Maulana", role: "Karyawan" };
+    const DEFAULT_PROFILE = { name: "", role: "" };
 
     // Cloud-only state (tidak disimpan di localStorage perangkat)
     let appData = {};
@@ -1016,6 +1033,7 @@
     }
     updateLiveClock();
     setInterval(updateLiveClock, 1000);
+    if ($('footerYear')) $('footerYear').textContent = new Date().getFullYear();
 
     function applyTheme(isDark) {
         document.body.classList.toggle('dark-theme', Boolean(isDark));
@@ -1051,19 +1069,19 @@
 
     function renderProfile() {
         const user = window.currentUser || null;
-        const name = (profile.name || DEFAULT_PROFILE.name).trim();
-        const role = (profile.role || DEFAULT_PROFILE.role).trim();
-        const parts = name.split(/\s+/);
-        const initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+        const name = user ? (profile.name || user.displayName || '').trim() : (profile.name || '').trim();
+        const role = user ? (profile.role || '').trim() : (profile.role || '').trim();
+        const parts = name ? name.split(/\s+/) : [];
+        const initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : (name ? name.slice(0, 2).toUpperCase() : '');
 
-        $('sidebarName').textContent = name;
-        $('sidebarRole').textContent = user ? (user.email || role) : 'Wajib Login Google';
+        $('sidebarName').textContent = name || '-';
+        $('sidebarRole').textContent = user ? (role || user.email || '-') : 'Wajib Login Google';
 
         const sidebarAvatar = $('sidebarAvatar');
         if (user && user.photoURL) {
-            sidebarAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" onerror="this.parentElement.textContent='${initials || 'AM'}'">`;
+            sidebarAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" onerror="this.parentElement.textContent='${initials || '-'}'">`;
         } else {
-            sidebarAvatar.textContent = initials || 'AM';
+            sidebarAvatar.textContent = initials || '-';
         }
 
         const gOut = $('googleSignedOutView');
@@ -1075,7 +1093,7 @@
             $('googleUserEmail').textContent = user.email || '';
             const gAvatar = $('googleUserAvatar');
             if (user.photoURL) {
-                gAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.parentElement.textContent='${initials || 'AM'}'">`;
+                gAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.parentElement.textContent='${initials || '-'}'">`;
             } else {
                 gAvatar.textContent = initials || 'AM';
             }
@@ -1128,8 +1146,8 @@
         openModal('styleModal');
     }
     function openAccountModal() {
-        $('inputEmpName').value = profile.name || DEFAULT_PROFILE.name;
-        $('inputEmpRole').value = profile.role || DEFAULT_PROFILE.role;
+        $('inputEmpName').value = window.currentUser ? (profile.name || '') : '';
+        $('inputEmpRole').value = window.currentUser ? (profile.role || '') : '';
         renderProfile();
         openModal('accountModal');
     }
@@ -1201,7 +1219,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `Backup_Absensi_Kerja_Pro.json`;
+        a.download = `Backup_Absensi_Kehadiran_Kerja.json`;
         a.click();
         URL.revokeObjectURL(url);
         showToast("Backup JSON diunduh.");
