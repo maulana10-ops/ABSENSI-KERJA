@@ -736,6 +736,7 @@
                         <button id="saveBtn" class="btn-save" onclick="saveData()">Simpan Presensi</button>
                         <button class="btn-reset" onclick="resetModal()">Hapus / Ulang</button>
                     </div>
+                    <button type="button" class="btn-logout" style="margin-top:8px;" onclick="resetAllAttendance()">Reset Semua Presensi</button>
                 </section>
             </div>
         </div>
@@ -964,6 +965,10 @@
                 <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)">
             </label>
         </div>
+
+        <div class="salary-divider" style="margin:18px 0 12px;"></div>
+        <span class="field-label">Hapus Semua Data</span>
+        <button type="button" class="btn-logout" onclick="resetAllAttendance()">Reset Semua Presensi</button>
     </div>
 </div>
 
@@ -1411,10 +1416,30 @@
         if (shouldOpenSheet) openEditorSheet();
     }
 
-    function resetModal() {
-        clearPills(); $('jamMasuk').value = ""; $('jamKeluar').value = ""; setLembur(0); $('keterangan').value = "";
-        currentLat = null; currentLng = null; $('locStatus').textContent = "Belum direkam";
-        showToast("Form direset.");
+    async function resetModal() {
+        clearPills();
+        $('jamMasuk').value = "";
+        $('jamKeluar').value = "";
+        setLembur(0);
+        $('keterangan').value = "";
+        currentLat = null;
+        currentLng = null;
+        $('locStatus').textContent = "Belum direkam";
+
+        if (activeKey && appData[activeKey]) {
+            if (!window.currentUser) {
+                openAccountModal();
+                showToast("Masuk dengan Google dulu untuk menghapus presensi.");
+                return;
+            }
+            delete appData[activeKey];
+            renderCalendar();
+            closeEditorSheet();
+            const ok = await window.syncCloudState();
+            if (ok) showToast("Presensi tanggal ini berhasil dihapus.");
+        } else {
+            showToast("Form direset.");
+        }
     }
 
     async function saveData() {
@@ -1441,6 +1466,28 @@
         closeEditorSheet();
         const ok = await window.syncCloudState();
         if (ok) showToast("Presensi tersimpan ke Google.");
+    }
+
+    async function resetAllAttendance() {
+        if (!window.currentUser) {
+            openAccountModal();
+            showToast("Masuk dengan Google dulu untuk menghapus semua presensi.");
+            return;
+        }
+        const total = Object.keys(appData).length;
+        if (total === 0) {
+            showToast("Tidak ada data presensi untuk dihapus.");
+            return;
+        }
+        const yakin = confirm(`Apakah Anda yakin ingin menghapus SEMUA data presensi (${total} hari)? Tindakan ini tidak dapat dibatalkan.`);
+        if (!yakin) return;
+
+        appData = {};
+        resetModal();
+        renderCalendar();
+        closeEditorSheet();
+        const ok = await window.syncCloudState();
+        if (ok) showToast("Semua data presensi berhasil dihapus.");
     }
 
     function updateStats(m, y) {
