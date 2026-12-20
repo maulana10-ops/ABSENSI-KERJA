@@ -586,6 +586,7 @@
                 <button class="btn-icon" onclick="openStyleModal()" title="Gaya & Tampilan">
                     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
                 </button>
+                <button type="button" class="btn-outline" style="width:100%;margin-top:8px;" onclick="loginWithGoogle(true)">Masuk via Redirect (Alternatif)</button>
             </div>
         </header>
 
@@ -923,7 +924,7 @@
                 <div style="font-size:0.78rem;color:var(--text-sub);margin-bottom:10px;line-height:1.4;">
                     Data presensi tidak disimpan di perangkat. Masuk dengan Google untuk memuat dan menyimpan otomatis ke akun Anda.
                 </div>
-                <button type="button" class="btn-google" onclick="loginWithGoogle()">
+                <button type="button" class="btn-google" onclick="loginWithGoogle(false)">
                     <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
                         <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
                         <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
@@ -1602,6 +1603,11 @@
 
             const fbApp = appMod.initializeApp(firebaseConfig);
             auth = authMod.getAuth(fbApp);
+            try {
+                await authMod.setPersistence(auth, authMod.browserLocalPersistence);
+            } catch (pErr) {
+                console.warn('Persistence warning:', pErr);
+            }
             db = fsMod.getFirestore(fbApp);
             rtdb = rtdbMod.getDatabase(fbApp);
             provider = new authMod.GoogleAuthProvider();
@@ -1629,7 +1635,7 @@
                 return true;
             };
 
-            // Tangkap hasil redirect login (jika sebelumnya memakai signInWithRedirect)
+            // Tangkap hasil redirect login & tampilkan error spesifik jika ada
             try {
                 const redirectRes = await authMod.getRedirectResult(auth);
                 if (redirectRes && redirectRes.user) {
@@ -1638,39 +1644,45 @@
                     showToast(`Masuk sebagai ${redirectRes.user.displayName || redirectRes.user.email}`);
                 }
             } catch (redErr) {
-                console.warn('Redirect result error:', redErr);
+                console.error('Redirect result error:', redErr);
+                showToast(`Redirect gagal: ${redErr.code || redErr.message}`);
             }
 
-            window.loginWithGoogle = async function () {
+            window.loginWithGoogle = async function (forceRedirect = false) {
                 provider.setCustomParameters({ prompt: 'select_account' });
-                const isMobileOrFile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || location.protocol === 'file:';
                 if (location.protocol === 'file:') {
                     showToast('Google Login tidak jalan di file://. Jalankan lewat Live Server / GitHub Pages / localhost.');
                     return;
                 }
-                try {
-                    if (isMobileOrFile) {
+                if (forceRedirect) {
+                    try {
                         await authMod.signInWithRedirect(auth, provider);
-                        return;
+                    } catch (rErr) {
+                        console.error('Redirect error:', rErr);
+                        showToast(`Gagal redirect login: ${rErr.code || rErr.message}`);
                     }
+                    return;
+                }
+                try {
                     const res = await authMod.signInWithPopup(auth, provider);
                     window.currentUser = res.user;
                     renderProfile();
                     showToast(`Masuk sebagai ${res.user.displayName || res.user.email}`);
                 } catch (err) {
-                    console.warn('Login error:', err);
-                    if (
+                    console.error('Popup login error:', err);
+                    if (err.code === 'auth/unauthorized-domain') {
+                        showToast(`Domain "${location.hostname}" belum diizinkan di Firebase Authorized Domains.`);
+                    } else if (
                         err.code === 'auth/popup-blocked' ||
-                        err.code === 'auth/cancelled-popup-request' ||
                         err.code === 'auth/operation-not-supported-in-this-environment'
                     ) {
+                        showToast('Popup diblokir, mengalihkan ke redirect...');
                         try {
                             await authMod.signInWithRedirect(auth, provider);
                         } catch (rErr) {
+                            console.error('Redirect fallback error:', rErr);
                             showToast(`Gagal redirect login: ${rErr.code || rErr.message}`);
                         }
-                    } else if (err.code === 'auth/unauthorized-domain') {
-                        showToast(`Domain "${location.hostname}" belum diizinkan di Firebase Authorized Domains.`);
                     } else {
                         showToast(`Gagal login: ${err.code || err.message}`);
                     }
