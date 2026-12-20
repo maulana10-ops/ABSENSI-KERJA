@@ -736,7 +736,6 @@
                         <button id="saveBtn" class="btn-save" onclick="saveData()">Simpan Presensi</button>
                         <button class="btn-reset" onclick="resetModal()">Hapus / Ulang</button>
                     </div>
-                    <button type="button" class="btn-logout" style="margin-top:8px;" onclick="resetAllAttendance()">Reset Semua Presensi</button>
                 </section>
             </div>
         </div>
@@ -968,7 +967,7 @@
 
         <div class="salary-divider" style="margin:18px 0 12px;"></div>
         <span class="field-label">Hapus Semua Data</span>
-        <button type="button" class="btn-logout" onclick="resetAllAttendance()">Reset Semua Presensi</button>
+        <button type="button" class="btn-logout" onclick="resetAllAttendance()">Hapus Semua Presensi</button>
     </div>
 </div>
 
@@ -1483,7 +1482,14 @@
         if (!yakin) return;
 
         appData = {};
-        resetModal();
+        clearPills();
+        $('jamMasuk').value = "";
+        $('jamKeluar').value = "";
+        setLembur(0);
+        $('keterangan').value = "";
+        currentLat = null;
+        currentLng = null;
+        $('locStatus').textContent = "Belum direkam";
         renderCalendar();
         closeEditorSheet();
         const ok = await window.syncCloudState();
@@ -1623,14 +1629,48 @@
                 return true;
             };
 
+            // Tangkap hasil redirect login (jika sebelumnya memakai signInWithRedirect)
+            try {
+                const redirectRes = await authMod.getRedirectResult(auth);
+                if (redirectRes && redirectRes.user) {
+                    window.currentUser = redirectRes.user;
+                    renderProfile();
+                    showToast(`Masuk sebagai ${redirectRes.user.displayName || redirectRes.user.email}`);
+                }
+            } catch (redErr) {
+                console.warn('Redirect result error:', redErr);
+            }
+
             window.loginWithGoogle = async function () {
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const isMobileOrFile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || location.protocol === 'file:';
+                if (location.protocol === 'file:') {
+                    showToast('Google Login tidak jalan di file://. Jalankan lewat Live Server / GitHub Pages / localhost.');
+                    return;
+                }
                 try {
+                    if (isMobileOrFile) {
+                        await authMod.signInWithRedirect(auth, provider);
+                        return;
+                    }
                     const res = await authMod.signInWithPopup(auth, provider);
                     window.currentUser = res.user;
+                    renderProfile();
                     showToast(`Masuk sebagai ${res.user.displayName || res.user.email}`);
                 } catch (err) {
-                    if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
-                        await authMod.signInWithRedirect(auth, provider);
+                    console.warn('Login error:', err);
+                    if (
+                        err.code === 'auth/popup-blocked' ||
+                        err.code === 'auth/cancelled-popup-request' ||
+                        err.code === 'auth/operation-not-supported-in-this-environment'
+                    ) {
+                        try {
+                            await authMod.signInWithRedirect(auth, provider);
+                        } catch (rErr) {
+                            showToast(`Gagal redirect login: ${rErr.code || rErr.message}`);
+                        }
+                    } else if (err.code === 'auth/unauthorized-domain') {
+                        showToast(`Domain "${location.hostname}" belum diizinkan di Firebase Authorized Domains.`);
                     } else {
                         showToast(`Gagal login: ${err.code || err.message}`);
                     }
