@@ -2517,74 +2517,120 @@
 
 <!-- Firebase Authentication (Google Sign-In) & Cloud Firestore Sync (aman dengan try/catch) -->
 <script type="module">
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = {
+        apiKey: "AIzaSyACr-Y_Sswjp4enHl8pKtHO1_q-6nclMS8",
+        authDomain: "kehadiran-kerja.firebaseapp.com",
+        databaseURL: "https://kehadiran-kerja-default-rtdb.firebaseio.com",
+        projectId: "kehadiran-kerja",
+        storageBucket: "kehadiran-kerja.firebasestorage.app",
+        messagingSenderId: "628568396399",
+        appId: "1:628568396399:web:648db93c8a2db61da5339a",
+        measurementId: "G-9WGG81JQQH"
+    };
+
     let auth = null;
     let db = null;
+    let rtdb = null;
     let provider = null;
+    let fsModGlobal = null;
+    let rtdbModGlobal = null;
 
-    function updateSyncPill(isCloud) {
+    function updateSyncPill(isCloud, label) {
         const pill = document.getElementById('syncStatus');
         const txt = document.getElementById('syncText');
         if (!pill || !txt) return;
         if (isCloud) {
             pill.classList.remove('offline');
-            txt.textContent = 'Tersinkron Cloud';
+            txt.textContent = label || 'Tersinkron Cloud';
         } else {
-            txt.textContent = 'Tersimpan Lokal';
+            pill.classList.add('offline');
+            txt.textContent = label || 'Tersimpan Lokal';
         }
+    }
+
+    // Menerapkan data dari cloud ke aplikasi & localStorage
+    function applyRemoteData(remote) {
+        if (!remote || typeof remote !== 'object') return false;
+        let updated = false;
+
+        if (remote.appData && typeof remote.appData === 'object') {
+            appData = remote.appData;
+            safeSetStorage('absensiProData', JSON.stringify(appData));
+            updated = true;
+        }
+        if (remote.profile && remote.profile.name) {
+            profile = {
+                name: remote.profile.name,
+                role: remote.profile.role || DEFAULT_PROFILE.role
+            };
+            safeSetStorage('absensiProProfile', JSON.stringify(profile));
+            updated = true;
+        }
+        return updated;
     }
 
     async function initFirebaseSafely() {
         try {
-            const firebaseConfig = 
-                apiKey: "AIzaSyACr-Y_Sswjp4enHl8pKtHO1_q-6nclMS8",
-                authDomain: "kehadiran-kerja.firebaseapp.com",
-                databaseURL: "https://kehadiran-kerja-default-rtdb.firebaseio.com",
-                projectId: "kehadiran-kerja",
-                storageBucket: "kehadiran-kerja.firebasestorage.app",
-                messagingSenderId: "628568396399",
-                appId: "1:628568396399:web:648db93c8a2db61da5339a",
-                measurementId: "G-9WGG81JQQH"
-            };
-           
+            const [appMod, authMod, fsMod, rtdbMod] = await Promise.all([
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"),
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js")
+            ]);
+
+            fsModGlobal = fsMod;
+            rtdbModGlobal = rtdbMod;
+
             const fbApp = appMod.initializeApp(firebaseConfig);
             auth = authMod.getAuth(fbApp);
             db = fsMod.getFirestore(fbApp);
+            rtdb = rtdbMod.getDatabase(fbApp);
             provider = new authMod.GoogleAuthProvider();
 
+            // Simpan ke Firestore DAN Realtime Database sekaligus
             window.syncCloudState = async function () {
-                if (!db || !window.currentUser) return;
+                if (!window.currentUser) return;
+                const uid = window.currentUser.uid;
+                const payload = {
+                    appData,
+                    profile,
+                    updatedAt: new Date().toISOString()
+                };
+
                 try {
-                    const stateRef = fsMod.doc(db,'users', window.currentUser.uid, 'absensi', 'state');
-                    await fsMod.setDoc(stateRef, {
-                        appData,
-                        profile,
-                        updatedAt: new Date().toISOString()
-                    }, { merge: true });
-                    updateSyncPill(true);
-                } catch (err) {
-                    console.warn('Gagal sinkronisasi ke cloud:', err);
+                    const fsRef = fsMod.doc(db, 'artifacts', 'default-app-id', 'users', uid, 'absensi', 'state');
+                    await fsMod.setDoc(fsRef, payload, { merge: true });
+                } catch (e) {
+                    console.warn('Firestore save dilewati:', e.message);
                 }
+
+                try {
+                    const rtdbRef = rtdbMod.ref(rtdb, `users/${uid}/absensi`);
+                    await rtdbMod.set(rtdbRef, payload);
+                } catch (e) {
+                    console.warn('RTDB save dilewati:', e.message);
+                }
+
+                updateSyncPill(true, 'Tersinkron Cloud');
             };
 
+            // Fungsi Login Google (Popup + fallback Redirect untuk HP)
             window.loginWithGoogle = async function () {
                 if (!auth || !provider) {
-                    if (typeof showToast === 'function') {
-                        showToast('Konfigurasi Google Sign-In belum aktif. Data tetap tersimpan lokal.');
-                    }
+                    showToast('Konfigurasi Google Sign-In belum siap.');
                     return;
                 }
                 try {
                     const result = await authMod.signInWithPopup(auth, provider);
                     window.currentUser = result.user;
-                    if (typeof showToast === 'function') {
-                        showToast(`Berhasil masuk sebagai ${result.user.displayName || result.user.email}`);
-                    }
+                    showToast(`Berhasil masuk sebagai ${result.user.displayName || result.user.email}`);
                 } catch (err) {
-                    if (typeof showToast === 'function') {
-                        showToast('Gagal masuk dengan Google. Coba lagi.');
+                    if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
+                        await authMod.signInWithRedirect(auth, provider);
+                    } else {
+                        console.error('Login error:', err);
+                        showToast(`Gagal login Google: ${err.code || err.message}`);
                     }
-                    console.warn(err);
                 }
             };
 
@@ -2593,58 +2639,65 @@
                 try {
                     await authMod.signOut(auth);
                     window.currentUser = null;
-                    updateSyncPill(false);
-                    if (typeof renderProfile === 'function') renderProfile();
-                    if (typeof showToast === 'function') {
-                        showToast('Anda telah keluar dari akun Google.');
-                    }
+                    updateSyncPill(false, 'Tersimpan Lokal');
+                    renderProfile();
+                    showToast('Anda telah keluar dari akun Google.');
                 } catch (err) {
-                    if (typeof showToast === 'function') {
-                        showToast('Gagal keluar dari akun.');
-                    }
-                    console.warn(err);
+                    showToast('Gagal keluar dari akun.');
                 }
             };
 
+            // Cek status login & muat data lama otomatis
             authMod.onAuthStateChanged(auth, async (user) => {
                 window.currentUser = user || null;
                 if (user) {
+                    const uid = user.uid;
                     if (!profile.name || profile.name === DEFAULT_PROFILE.name) {
                         if (user.displayName) profile.name = user.displayName;
                     }
+
+                    let loaded = false;
+
+                    // 1. Coba baca dari Firestore (path default)
                     try {
-                        const stateRef = fsMod.doc(db, 'artifacts', appId, 'users', user.uid, 'absensi', 'state');
-                        const snap = await fsMod.getDoc(stateRef);
+                        const fsRef = fsMod.doc(db, 'artifacts', 'default-app-id', 'users', uid, 'absensi', 'state');
+                        const snap = await fsMod.getDoc(fsRef);
                         if (snap.exists()) {
-                            const remote = snap.data();
-                            if (remote.appData && typeof remote.appData === 'object') {
-                                appData = remote.appData;
-                                safeSetStorage('absensiProData', JSON.stringify(appData));
-                            }
-                            if (remote.profile && remote.profile.name) {
-                                profile = {
-                                    name: remote.profile.name,
-                                    role: remote.profile.role || DEFAULT_PROFILE.role
-                                };
-                                safeSetStorage('absensiProProfile', JSON.stringify(profile));
-                            }
-                        } else {
-                            await window.syncCloudState();
+                            loaded = applyRemoteData(snap.data());
                         }
-                        updateSyncPill(true);
-                    } catch (err) {
-                        console.warn('Gagal memuat data cloud:', err);
-                        updateSyncPill(false);
+                    } catch (e) {
+                        console.warn('Firestore load dilewati:', e.message);
                     }
+
+                    // 2. Jika belum ketemu, coba baca dari Realtime Database
+                    if (!loaded) {
+                        try {
+                            const rtdbRef = rtdbMod.ref(rtdb, `users/${uid}/absensi`);
+                            const snap = await rtdbMod.get(rtdbRef);
+                            if (snap.exists()) {
+                                loaded = applyRemoteData(snap.val());
+                            }
+                        } catch (e) {
+                            console.warn('RTDB load dilewati:', e.message);
+                        }
+                    }
+
+                    // 3. Jika memang belum ada data di cloud sama sekali, unggah data lokal saat ini
+                    if (!loaded) {
+                        await window.syncCloudState();
+                    }
+
+                    updateSyncPill(true, 'Tersinkron Cloud');
                 } else {
-                    updateSyncPill(false);
+                    updateSyncPill(false, 'Tersimpan Lokal');
                 }
+
                 if (typeof renderProfile === 'function') renderProfile();
                 if (typeof renderCalendar === 'function') renderCalendar();
             });
         } catch (err) {
-            console.warn('Firebase berjalan dalam mode lokal (offline/fallback):', err);
-            updateSyncPill(false);
+            console.warn('Firebase berjalan dalam mode lokal:', err);
+            updateSyncPill(false, 'Mode Lokal');
         }
     }
 
