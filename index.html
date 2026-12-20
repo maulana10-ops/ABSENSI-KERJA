@@ -2514,12 +2514,13 @@
     async function initFirebaseSafely() {
         try {
             const firebaseConfig = {
-                apiKey: "AIzaSyD1eNgzMRRnI_ONnRcmnrhIRiT-Yt_m_XA",
-                authDomain: "absensi-kehadiran-kerja.firebaseapp.com",
-                projectId: "absensi-kehadiran-kerja",
-                storageBucket: "absensi-kehadiran-kerja.firebasestorage.app",
-                messagingSenderId: "1084296528853",
-                appId: "1:1084296528853:web:09bfeec7399ad22aa3b35c"
+                apiKey: "AIzaSyACr-Y_Sswjp4enHl8pKtHO1_q-6nclMS8",
+                authDomain: "kehadiran-kerja.firebaseapp.com",
+                projectId: "kehadiran-kerja",
+                storageBucket: "kehadiran-kerja.firebasestorage.app",
+                messagingSenderId: "628568396399",
+                appId: "1:628568396399:web:069d591221a5798da5339a",
+                measurementId: "G-QJL01BTGY0"
             };
             const [appMod, authMod, fsMod] = await Promise.all([
                 import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
