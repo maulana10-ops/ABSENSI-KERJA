@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Absensi Kerja Pro</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Space Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Library SheetJS untuk Ekspor Excel (.xlsx) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <style>
+        /* =========================================================
+           1. VARIABEL TEMA, AKSEN DINAMIS & NEON GLOW
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            /* Light Theme - Frosted Glassmorphism */
+            --bg-body:       #eef2f9;
+            --bg-grad-a:     #dbeafe;
+            --bg-grad-b:     #e0e7ff;
+            --bg-grad-c:     #f3e8ff;
+
+            --surface:       rgba(255, 255, 255, 0.72);
+            --surface-solid: #ffffff;
+            --surface-sub:   rgba(241, 245, 249, 0.82);
+            --border:        rgba(255, 255, 255, 0.90);
+            --border-line:   rgba(148, 163, 184, 0.26);
+            --shadow:        0 10px 30px rgba(71, 85, 105, 0.08);
+            --shadow-sm:     0 4px 14px rgba(71, 85, 105, 0.05);
+
+            --text:          #1e293b;
+            --text-sub:      #64748b;
+            --text-dim:      #94a3b8;
+
+            /* Default Accent: Indigo */
+            --primary:       #4f46e5;
+            --primary-2:     #7c3aed;
+            --primary-rgb:   79, 70, 229;
+            --primary-grad:  linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --primary-bg:    rgba(79, 70, 229, 0.11);
+
+            --hadir:         #059669;
+            --hadir-bg:      rgba(16, 185, 129, 0.13);
+            --hadir-bd:      rgba(16, 185, 129, 0.38);
+
+            --libur:         #e11d48;
+            --libur-bg:      rgba(244, 63, 94, 0.12);
+            --libur-bd:      rgba(244, 63, 94, 0.38);
+
+            --sakit:         #d97706;
+            --sakit-bg:      rgba(245, 158, 11, 0.13);
+            --sakit-bd:      rgba(245, 158, 11, 0.38);
+
+            --izin:          #2563eb;
+            --izin-bg:       rgba(59, 130, 246, 0.13);
+            --izin-bd:       rgba(59, 130, 246, 0.38);
+        }
+
+        /* 5 Pilihan Warna Aksen Dinamis */
+        [data-accent="indigo"] {
+            --primary: #4f46e5; --primary-2: #7c3aed; --primary-rgb: 79, 70, 229;
+            --primary-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --primary-bg: rgba(79, 70, 229, 0.12);
+        }
+        [data-accent="emerald"] {
+            --primary: #059669; --primary-2: #0d9488; --primary-rgb: 5, 150, 105;
+            --primary-grad: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            --primary-bg: rgba(5, 150, 105, 0.12);
+        }
+        [data-accent="rose"] {
+            --primary: #e11d48; --primary-2: #db2777; --primary-rgb: 225, 29, 72;
+            --primary-grad: linear-gradient(135deg, #e11d48 0%, #db2777 100%);
+            --primary-bg: rgba(225, 29, 72, 0.12);
+        }
+        [data-accent="amber"] {
+            --primary: #d97706; --primary-2: #ea580c; --primary-rgb: 217, 119, 6;
+            --primary-grad: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+            --primary-bg: rgba(217, 119, 6, 0.13);
+        }
+        [data-accent="cyan"] {
+            --primary: #0891b2; --primary-2: #0284c7; --primary-rgb: 8, 145, 178;
+            --primary-grad: linear-gradient(135deg, #0891b2 0%, #0284c7 100%);
+            --primary-bg: rgba(8, 145, 178, 0.12);
+        }
+
+        /* Dark Theme */
+        .dark-theme {
+            --bg-body:       #090e1a;
+            --bg-grad-a:     #1e1b4b;
+            --bg-grad-b:     #0f172a;
+            --bg-grad-c:     #172554;
+
+            --surface:       rgba(15, 23, 42, 0.74);
+            --surface-solid: #1e293b;
+            --surface-sub:   rgba(30, 41, 59, 0.76);
+            --border:        rgba(255, 255, 255, 0.10);
+            --border-line:   rgba(148, 163, 184, 0.18);
+            --shadow:        0 12px 36px rgba(0, 0, 0, 0.44);
+            --shadow-sm:     0 4px 14px rgba(0, 0, 0, 0.28);
+
+            --text:          #f1f5f9;
+            --text-sub:      #cbd5e1;
+            --text-dim:      #94a3b8;
+
+            --hadir:         #34d399;
+            --libur:         #fb7185;
+            --sakit:         #fbbf24;
+            --izin:          #60a5fa;
+        }
+
+        /* Efek Neon Glow Border Dinamis */
+        body.neon-glow .glass {
+            border-color: rgba(var(--primary-rgb), 0.42);
+            box-shadow: 0 0 16px rgba(var(--primary-rgb), 0.16), var(--shadow);
+        }
+        body.dark-theme.neon-glow .glass {
+            border-color: rgba(var(--primary-rgb), 0.55);
+            box-shadow: 0 0 22px rgba(var(--primary-rgb), 0.26), inset 0 0 12px rgba(var(--primary-rgb), 0.08), var(--shadow);
+        }
+        body.neon-glow .date-box.selected {
+            box-shadow: 0 0 0 2px var(--primary), 0 0 14px rgba(var(--primary-rgb), 0.45);
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text);
+            background: var(--bg-body);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-image:
+                radial-gradient(at 0% 0%, var(--bg-grad-a) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, var(--bg-grad-b) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, var(--bg-grad-c) 0px, transparent 55%);
+            background-attachment: fixed;
+            padding: 16px;
+        }
+
+        /* =========================================================
+           2. GLASSMORPHISM UTILITY & SHELL LAYOUT
+           ========================================================= */
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            border-radius: 22px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .app-shell {
+            max-width: 1420px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        /* =========================================================
+           3. SIDEBAR (DESKTOP)
+           ========================================================= */
+        .sidebar {
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 16px;
+            min-height: calc(100vh - 32px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 8px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: var(--primary-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+        .brand-name { font-size: 1rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+        .brand-name span { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-sub); }
+
+        .nav-menu { display: flex; flex-direction: column; gap: 5px; }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            border: none;
+            background: transparent;
+            color: var(--text-sub);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+        .nav-item:hover { background: var(--surface-sub); color: var(--text); }
+        .nav-item.active {
+            background: var(--primary-grad);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.28);
+        }
+
+        .profile-card {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 16px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border-line);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .profile-card:hover { border-color: var(--primary); }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary-grad);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.84rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+
+        .profile-info { min-width: 0; }
+        .profile-name { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .profile-role { font-size: 0.7rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* =========================================================
+           4. MAIN CONTENT & TOPBAR
+           ========================================================= */
+        .main-area { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+        .topbar {
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .topbar-eyebrow { font-size: 0.7rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+        .topbar-title { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+        .topbar-title em { font-style: normal; color: var(--primary); }
+
+        .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--hadir-bg);
+            border: 1px solid var(--hadir-bd);
+            color: var(--hadir);
+            cursor: pointer;
+        }
+
+        .sync-pill .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--hadir);
+            box-shadow: 0 0 8px var(--hadir);
+        }
+
+        .sync-pill.offline {
+            background: var(--surface-sub);
+            border-color: var(--border-line);
+            color: var(--text-sub);
+        }
+        .sync-pill.offline .dot { background: var(--text-dim); box-shadow: none; }
+
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1px solid var(--border-line);
+            background: var(--surface-sub);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.18s;
+            flex-shrink: 0;
+        }
+
+        .btn-icon:hover { background: var(--surface-solid); border-color: var(--primary); color: var(--primary); }
+        .btn-icon:active { transform: scale(0.92); }
+        .btn-icon.active-toggle {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .btn-icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+        /* =========================================================
+           5. DASHBOARD GRID (CENTER + RIGHT)
+           ========================================================= */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .center-col, .right-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+        /* Navigasi Bulan & Jam Realtime */
+        .month-bar {
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .month-nav-group { display: flex; align-items: center; gap: 12px; }
+        .month-title { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
+        .month-sub { font-size: 0.72rem; color: var(--text-sub); font-family: 'Space Mono', monospace; }
+
+        .live-clock-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 8px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-line);
+            background: var(--surface-sub);
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            text-align: right;
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+        .live-clock-btn:hover {
+            background: var(--surface-solid);
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.14);
+        }
+        .live-clock-btn:active { transform: scale(0.96); }
+        .live-clock-time {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.03em;
+        }
+        .live-clock-date {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        #monthSelect, #yearSelect { display: none; }
+
+        /* 4 Kartu Statistik (di dalam modal Rincian Kehadiran) */
+        .stats-grid-modal {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            padding: 14px;
+            border-radius: 16px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border-line);
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+        .stat-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+        .stat-card:active { transform: scale(0.97); }
+
+        .stat-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        .stat-label { font-size: 0.74rem; font-weight: 700; color: var(--text-sub); }
+        .stat-badge { padding: 2px 7px; border-radius: 99px; font-size: 0.62rem; font-weight: 700; }
+
+        .stat-card.hadir .stat-badge  { background: var(--hadir-bg); color: var(--hadir); }
+        .stat-card.libur .stat-badge  { background: var(--libur-bg); color: var(--libur); }
+        .stat-card.lembur .stat-badge { background: var(--primary-bg); color: var(--primary); }
+        .stat-card.sakit .stat-badge  { background: var(--sakit-bg); color: var(--sakit); }
+
+        .stat-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text);
+        }
+        .stat-unit {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            margin-left: 3px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Kalender Interaktif */
+        .calendar-card { padding: 18px; touch-action: pan-y; }
+
+        .day-headers {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 7px;
+            margin-bottom: 8px;
+        }
+        .day-header {
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            padding: 4px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .day-header.weekend { color: var(--libur); }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 7px;
+        }
+
+        .date-empty { min-height: 76px; }
+
+        .date-box {
+            min-height: 76px;
+            padding: 8px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-line);
+            background: var(--surface-sub);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.16s ease;
+            user-select: none;
+        }
+        .date-box:hover { border-color: var(--primary); transform: translateY(-1px); }
+        .date-box:active { transform: scale(0.94); }
+        .date-box.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-bg);
+        }
+
+        .date-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
+        .date-num { font-size: 0.85rem; font-weight: 800; color: var(--text); }
+        .date-ot {
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 1px 5px;
+            border-radius: 6px;
+        }
+        .date-status-tag { font-size: 0.68rem; font-weight: 700; display: inline-block; }
+        .date-time {
+            font-size: 0.6rem;
+            font-family: 'Space Mono', monospace;
+            color: var(--text-sub);
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+        .date-note-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--text-dim);
+            display: inline-block;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        .date-box.status-Hadir { background: var(--hadir-bg); border-color: var(--hadir-bd); }
+        .date-box.status-Hadir .date-status-tag { color: var(--hadir); }
+        .date-box.status-Libur { background: var(--libur-bg); border-color: var(--libur-bd); }
+        .date-box.status-Libur .date-status-tag { color: var(--libur); }
+        .date-box.status-Sakit { background: var(--sakit-bg); border-color: var(--sakit-bd); }
+        .date-box.status-Sakit .date-status-tag { color: var(--sakit); }
+        .date-box.status-Izin  { background: var(--izin-bg);  border-color: var(--izin-bd); }
+        .date-box.status-Izin  .date-status-tag { color: var(--izin); }
+
+        /* =========================================================
+           6. PANEL KANAN: ESTIMASI GAJI & FORM PRESENSI
+           ========================================================= */
+        .panel-card { padding: 20px; }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .panel-title { font-size: 0.95rem; font-weight: 800; }
+        .panel-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-dim); font-family: 'Space Mono', monospace; }
+
+        .salary-total-big {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .salary-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.8rem;
+            gap: 8px;
+        }
+        .salary-row-label { color: var(--text-sub); font-weight: 600; }
+        .salary-row-value { font-family: 'Space Mono', monospace; font-weight: 700; color: var(--text); text-align: right; }
+        .salary-divider { height: 1px; background: var(--border-line); margin: 10px 0; }
+        .salary-rate { font-size: 0.7rem; color: var(--text-dim); font-family: 'Space Mono', monospace; margin-bottom: 14px; }
+
+        .export-actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+
+        .btn-excel, .btn-print {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 12px 10px;
+            border-radius: 13px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+        .btn-excel {
+            border: none;
+            background: var(--hadir);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+        }
+        .btn-print {
+            border: 1.5px solid var(--border-line);
+            background: var(--surface-sub);
+            color: var(--text);
+        }
+        .btn-print:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-excel:hover { filter: brightness(1.06); }
+        .btn-excel svg, .btn-print svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+
+        /* Form Input/Edit Presensi */
+        .editor-close-btn { display: none; }
+        .sheet-handle { display: none; }
+
+        .form-date-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Quick Mark */
+        .quick-mark-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .btn-quick {
+            padding: 7px 8px;
+            border-radius: 10px;
+            border: 1px dashed var(--border-line);
+            background: var(--surface-sub);
+            color: var(--text-sub);
+            font-family: inherit;
+            font-size: 0.68rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.16s;
+        }
+        .btn-quick:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+
+        .field-group { margin-bottom: 12px; }
+        .field-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-dim);
+            margin-bottom: 6px;
+        }
+
+        .status-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .status-pill {
+            padding: 9px 4px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-line);
+            background: var(--surface-sub);
+            color: var(--text-sub);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .status-pill.active-Hadir { background: var(--hadir-bg); border-color: var(--hadir); color: var(--hadir); }
+        .status-pill.active-Libur { background: var(--libur-bg); border-color: var(--libur); color: var(--libur); }
+        .status-pill.active-Sakit { background: var(--sakit-bg); border-color: var(--sakit); color: var(--sakit); }
+        .status-pill.active-Izin  { background: var(--izin-bg);  border-color: var(--izin);  color: var(--izin); }
+
+        .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        .time-input, .notes-input, .text-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border-line);
+            background: var(--surface-sub);
+            color: var(--text);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.82rem;
+            outline: none;
+            transition: 0.18s;
+        }
+        .notes-input, .text-input { font-family: inherit; resize: vertical; }
+        .time-input:focus, .notes-input:focus, .text-input:focus {
+            border-color: var(--primary);
+            background: var(--surface-solid);
+        }
+
+        .loc-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border-line);
+            background: var(--surface-sub);
+        }
+        .btn-loc {
+            padding: 7px 11px;
+            border-radius: 8px;
+            border: none;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .loc-text { font-size: 0.72rem; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .loc-text a { color: var(--izin); text-decoration: none; font-weight: 700; }
+
+        .lembur-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+        .lembur-pill {
+            padding: 8px 2px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-line);
+            background: var(--surface-sub);
+            color: var(--text-sub);
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .lembur-pill.active-lembur {
+            background: var(--primary-grad);
+            border-color: transparent;
+            color: #ffffff;
+        }
+        .lembur-info { margin-top: 6px; font-size: 0.72rem; font-family: 'Space Mono', monospace; color: var(--text-sub); }
+
+        .form-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 14px; }
+        .btn-save {
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary-grad);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.28);
+            transition: 0.18s;
+        }
+        .btn-save:hover { filter: brightness(1.06); }
+        .btn-reset {
+            padding: 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-line);
+            background: var(--surface-sub);
+            color: var(--libur);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           7. MODALS, ACCENT SWITCHER, FILTER RIWAYAT & TOAST
+           ========================================================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.50);
+            backdrop-filter: blur(8px);
+            z-index: 1200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-card {
+            width: 100%;
+            max-width: 480px;
+            max-height: 86vh;
+            overflow-y: auto;
+            padding: 22px;
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-line);
+        }
+        .modal-title { font-size: 1.05rem; font-weight: 800; }
+
+        /* Swatches Warna Aksen */
+        .accent-swatches { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .swatch-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .swatch-btn:hover { transform: scale(1.1); }
+        .swatch-btn.active {
+            border-color: var(--text);
+            box-shadow: 0 0 0 3px var(--surface-solid), 0 0 0 5px var(--primary);
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border-line);
+            margin-top: 10px;
+        }
+        .toggle-row span { font-size: 0.8rem; font-weight: 700; color: var(--text); }
+
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            display: inline-block;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: var(--border-line);
+            border-radius: 99px;
+            transition: 0.2s;
+        }
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .switch input:checked + .slider { background: var(--primary-grad); }
+        .switch input:checked + .slider::before { transform: translateX(20px); }
+
+        /* Filter & Pencarian Riwayat */
+        .filter-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+        .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+        .filter-chip {
+            padding: 5px 11px;
+            border-radius: 99px;
+            border: 1px solid var(--border-line);
+            background: var(--surface-sub);
+            color: var(--text-sub);
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .filter-chip.active {
+            background: var(--primary-grad);
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        .history-list { display: flex; flex-direction: column; gap: 8px; }
+        .history-item {
+            padding: 11px 13px;
+            border-radius: 13px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.8rem;
+        }
+        .history-item strong { display: block; font-size: 0.84rem; margin-bottom: 2px; }
+        .history-item span { color: var(--text-sub); font-size: 0.72rem; display: block; }
+        .history-badge { padding: 3px 9px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
+        .history-badge.Hadir { background: var(--hadir-bg); color: var(--hadir); }
+        .history-badge.Libur { background: var(--libur-bg); color: var(--libur); }
+        .history-badge.Sakit { background: var(--sakit-bg); color: var(--sakit); }
+        .history-badge.Izin  { background: var(--izin-bg);  color: var(--izin); }
+
+        .backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .btn-outline {
+            padding: 11px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border-line);
+            background: var(--surface-sub);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Google Auth Card */
+        .google-auth-box {
+            padding: 14px;
+            border-radius: 14px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border-line);
+            margin-bottom: 16px;
+        }
+        .google-user-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .google-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--primary-grad);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .google-user-meta { min-width: 0; flex: 1; }
+        .google-user-name { font-size: 0.88rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .google-user-email { font-size: 0.74rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .btn-google {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-line);
+            background: var(--surface-solid);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+        .btn-google:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.14); }
+        .btn-google:active { transform: scale(0.98); }
+        .btn-logout {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--libur-bd);
+            background: var(--libur-bg);
+            color: var(--libur);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+        .btn-logout:hover { filter: brightness(0.97); }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            z-index: 2000;
+            padding: 12px 20px;
+            border-radius: 99px;
+            background: var(--text);
+            color: var(--surface-solid);
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.25s ease;
+            pointer-events: none;
+            max-width: 90vw;
+            text-align: center;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* =========================================================
+           8. RESPONSIVE ANDROID / MOBILE & BOTTOM SHEET
+           ========================================================= */
+        .mobile-nav { display: none; }
+        .editor-backdrop { display: none; }
+
+        @media (max-width: 1120px) {
+            body { padding: 12px 12px 86px; }
+            .app-shell { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+
+            .editor-backdrop {
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.50);
+                backdrop-filter: blur(6px);
+                z-index: 1090;
+            }
+            .editor-backdrop.active { display: block; }
+
+            #editorPanel {
+                display: none;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 1100;
+                max-height: 90vh;
+                overflow-y: auto;
+                border-radius: 26px 26px 0 0;
+                background: var(--surface-solid);
+                padding: 12px 18px 28px;
+                box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+                animation: sheetUp 0.25s ease-out;
+            }
+            #editorPanel.sheet-open { display: block; }
+            .editor-close-btn { display: flex; }
+            .sheet-handle {
+                display: block;
+                width: 42px;
+                height: 4px;
+                border-radius: 99px;
+                background: var(--border-line);
+                margin: 0 auto 12px;
+            }
+
+            @keyframes sheetUp {
+                from { transform: translateY(100%); }
+                to   { transform: translateY(0); }
+            }
+
+            .mobile-nav {
+                position: fixed;
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                z-index: 1050;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 4px;
+                padding: 8px 6px;
+                border-radius: 20px;
+                background: var(--surface-solid);
+                border: 1px solid var(--border-line);
+                box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+            }
+
+            .m-nav-btn {
+                border: none;
+                background: transparent;
+                color: var(--text-sub);
+                font-family: inherit;
+                font-size: 0.62rem;
+                font-weight: 700;
+                padding: 6px 2px;
+                border-radius: 12px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+                cursor: pointer;
+            }
+            .m-nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+            .m-nav-btn.active { background: var(--primary-bg); color: var(--primary); }
+        }
+
+        @media (max-width: 640px) {
+            .calendar-card { padding: 10px; }
+            .calendar-grid, .day-headers { gap: 4px; }
+            .date-empty, .date-box { min-height: 54px; padding: 5px; border-radius: 10px; }
+            .date-time, .date-ot { display: none; }
+            .date-status-tag { font-size: 0.58rem; }
+            .topbar-title { font-size: 1.15rem; }
+            .sync-pill { display: none; }
+            .export-actions { grid-template-columns: 1fr; }
+            .month-bar { flex-wrap: wrap; }
+            .live-clock-btn { width: 100%; align-items: center; text-align: center; }
+        }
+
+        /* =========================================================
+           9. CETAK / PDF SLIP GAJI (@media print)
+           ========================================================= */
+        #printSlip { display: none; }
+        @media print {
+            body { background: #ffffff !important; padding: 0 !important; color: #000000 !important; }
+            .app-shell, .mobile-nav, .toast, .modal-overlay, .editor-backdrop { display: none !important; }
+            #printSlip {
+                display: block !important;
+                max-width: 720px;
+                margin: 24px auto;
+                padding: 28px;
+                border: 1.5px solid #cbd5e1;
+                border-radius: 12px;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+            .ps-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                border-bottom: 2px solid #0f172a;
+                padding-bottom: 14px;
+                margin-bottom: 18px;
+            }
+            .ps-title { font-size: 1.4rem; font-weight: 800; }
+            .ps-sub { font-size: 0.82rem; color: #475569; }
+            .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; font-size: 0.86rem; }
+            .ps-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.88rem; }
+            .ps-table th, .ps-table td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+            .ps-table th { background: #f1f5f9; }
+            .ps-total { font-weight: 800; font-size: 1.02rem; background: #f8fafc; }
+            .ps-foot { font-size: 0.74rem; color: #64748b; margin-top: 20px; text-align: right; }
+        }
+    </style>
+</head>
+<body data-accent="indigo">
+
+<!-- Toast Notification -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- Backdrop Bottom Sheet Mobile -->
+<div id="editorBackdrop" class="editor-backdrop" onclick="closeEditorSheet()"></div>
+
+<div class="app-shell">
+    <!-- =====================================================
+         SIDEBAR DESKTOP
+         ===================================================== -->
+    <aside class="sidebar glass">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+            </div>
+            <div class="brand-name">Absensi Kerja <span>Pro Dashboard</span></div>
+        </div>
+
+        <nav class="nav-menu">
+            <button class="nav-item active" onclick="scrollToSection('top', this)">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                Dashboard
+            </button>
+            <button class="nav-item" onclick="scrollToSection('calendarSection', this)">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Kalender Presensi
+            </button>
+            <button class="nav-item" onclick="openHadirDetail()">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Rincian Kehadiran
+            </button>
+            <button class="nav-item" onclick="openLemburDetail()">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                Rincian Lemburan
+            </button>
+            <button class="nav-item" onclick="openHistoryModal()">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Riwayat & GPS
+            </button>
+            <button class="nav-item" onclick="generateExcel()">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Unduh Slip Excel
+            </button>
+            <button class="nav-item" onclick="openStyleModal()">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+                Gaya & Tampilan
+            </button>
+            <button class="nav-item" onclick="openAccountModal()">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Akun & Profil
+            </button>
+        </nav>
+
+        <div class="profile-card" onclick="openAccountModal()" title="Akun & Profil">
+            <div class="avatar" id="sidebarAvatar">AM</div>
+            <div class="profile-info">
+                <div class="profile-name" id="sidebarName">Adrian Maulana</div>
+                <div class="profile-role" id="sidebarRole">Karyawan</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =====================================================
+         MAIN AREA
+         ===================================================== -->
+    <main class="main-area" id="top">
+        <!-- Header Atas (Tanpa tombol Akun & Profil) -->
+        <header class="topbar glass">
+            <div>
+                <div class="topbar-eyebrow">Daftar / Kehadiran Kerja</div>
+                <div class="topbar-title">Absensi Kerja <em>Pro</em></div>
+            </div>
+            <div class="topbar-right">
+                <div class="sync-pill" id="syncStatus" onclick="toggleSyncMode()" title="Klik untuk ganti status mode">
+                    <span class="dot"></span><span id="syncText">Tersimpan Lokal</span>
+                </div>
+                <button class="btn-icon" id="btnNeonTop" onclick="toggleNeonGlow()" title="Toggle Neon Glow Border">
+                    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </button>
+                <button class="btn-icon" onclick="enableNotifications()" title="Notifikasi Pengingat">
+                    <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </button>
+                <button class="btn-icon" onclick="toggleTheme()" title="Ubah Tema Gelap/Terang" id="btnTheme">
+                    <svg viewBox="0 0 24 24" id="iconSun"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <button class="btn-icon" onclick="openStyleModal()" title="Gaya & Tampilan">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <select id="monthSelect" aria-hidden="true"></select>
+        <select id="yearSelect" aria-hidden="true"></select>
+
+        <!-- Grid Utama -->
+        <div class="dashboard-grid">
+            <!-- KOLOM TENGAH -->
+            <div class="center-col">
+                <!-- Navigasi Bulan & Jam Realtime -->
+                <div class="month-bar glass">
+                    <div class="month-nav-group">
+                        <button class="btn-icon" onclick="triggerMonthChange(-1)" title="Bulan Sebelumnya">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                        <div>
+                            <div class="month-title"><span id="monthDisplay">-</span> <span id="yearDisplay">-</span></div>
+                            <div class="month-sub" id="periodeTop">-</div>
+                        </div>
+                        <button class="btn-icon" onclick="triggerMonthChange(1)" title="Bulan Berikutnya">
+                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                    </div>
+                    <button type="button" class="live-clock-btn" onclick="goToday()" title="Klik untuk kembali ke tanggal hari ini">
+                        <span class="live-clock-time" id="liveClockTime">00:00:00 WIB</span>
+                        <span class="live-clock-date" id="liveClockDate">Minggu, 20 Desember 2026</span>
+                    </button>
+                </div>
+
+                <!-- Kalender Interaktif (Swipe Kiri/Kanan) -->
+                <section class="calendar-card glass" id="calendarSection">
+                    <div class="day-headers">
+                        <div class="day-header weekend">Min</div>
+                        <div class="day-header">Sen</div>
+                        <div class="day-header">Sel</div>
+                        <div class="day-header">Rab</div>
+                        <div class="day-header">Kam</div>
+                        <div class="day-header">Jum</div>
+                        <div class="day-header weekend">Sab</div>
+                    </div>
+                    <div class="calendar-grid" id="calendar"></div>
+                </section>
+            </div>
+
+            <!-- KOLOM KANAN -->
+            <div class="right-col">
+                <!-- Panel Estimasi Gaji -->
+                <section class="panel-card glass">
+                    <div class="panel-head">
+                        <span class="panel-title">Estimasi Gaji</span>
+                        <span class="panel-sub" id="periodeGaji">-</span>
+                    </div>
+                    <div class="salary-total-big">Rp <span id="totalGaji">0</span></div>
+
+                    <div class="salary-row">
+                        <span class="salary-row-label">Gaji Pokok</span>
+                        <span class="salary-row-value">Rp <span id="gajiPokokVal">0</span></span>
+                    </div>
+                    <div class="salary-row">
+                        <span class="salary-row-label" id="lemburLabel">Lemburan</span>
+                        <span class="salary-row-value">Rp <span id="totalLemburVal">0</span></span>
+                    </div>
+                    <div class="salary-divider"></div>
+                    <div class="salary-rate">@ Rp 272.900 / hari hadir (periode 16-15)</div>
+
+                    <div class="export-actions">
+                        <button class="btn-excel" onclick="generateExcel()">
+                            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                            Excel (.xlsx)
+                        </button>
+                        <button class="btn-print" onclick="printSlipGaji()">
+                            <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            Cetak / PDF
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Form Input / Edit Presensi -->
+                <section class="panel-card glass" id="editorPanel">
+                    <div class="sheet-handle"></div>
+                    <div class="panel-head">
+                        <span class="panel-title">Input / Edit Presensi</span>
+                        <button class="btn-icon editor-close-btn" onclick="closeEditorSheet()" title="Tutup">
+                            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="form-date-label" id="modalDate">Pilih tanggal di kalender</div>
+
+                    <!-- Aksi Cepat (Quick Mark) -->
+                    <div class="quick-mark-row">
+                        <button type="button" class="btn-quick" onclick="quickMarkHadir()">Cepat: Hadir 08:00-17:00</button>
+                        <button type="button" class="btn-quick" onclick="quickMarkLibur()">Cepat: Tandai Libur</button>
+                    </div>
+
+                    <select id="statusSelect" style="display:none;">
+                        <option value=""></option>
+                        <option value="Hadir">Hadir</option>
+                        <option value="Libur">Libur</option>
+                        <option value="Sakit">Sakit</option>
+                        <option value="Izin">Izin</option>
+                    </select>
+
+                    <div class="field-group">
+                        <span class="field-label">Status Kehadiran</span>
+                        <div class="status-pills">
+                            <div class="status-pill" data-val="Hadir" onclick="setPill('Hadir')">Hadir</div>
+                            <div class="status-pill" data-val="Libur" onclick="setPill('Libur')">Libur</div>
+                            <div class="status-pill" data-val="Sakit" onclick="setPill('Sakit')">Sakit</div>
+                            <div class="status-pill" data-val="Izin" onclick="setPill('Izin')">Izin</div>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <span class="field-label">Waktu Masuk & Keluar</span>
+                        <div class="time-row">
+                            <input type="time" id="jamMasuk" class="time-input" aria-label="Jam Masuk">
+                            <input type="time" id="jamKeluar" class="time-input" aria-label="Jam Keluar">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <span class="field-label">Lokasi Saat Absen</span>
+                        <div class="loc-box">
+                            <button type="button" class="btn-loc" onclick="dapatkanLokasi()">Ambil GPS</button>
+                            <span id="locStatus" class="loc-text">Belum direkam</span>
+                        </div>
+                    </div>
+
+                    <select id="lemburSelect" style="display:none;">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+
+                    <div class="field-group">
+                        <span class="field-label">Lemburan</span>
+                        <div class="lembur-pills">
+                            <div class="lembur-pill active-lembur" data-val="0" onclick="setLembur(0)">0 Jam</div>
+                            <div class="lembur-pill" data-val="1" onclick="setLembur(1)">1 Jam</div>
+                            <div class="lembur-pill" data-val="2" onclick="setLembur(2)">2 Jam</div>
+                            <div class="lembur-pill" data-val="3" onclick="setLembur(3)">3 Jam</div>
+                            <div class="lembur-pill" data-val="4" onclick="setLembur(4)">4 Jam</div>
+                        </div>
+                        <div class="lembur-info" id="lemburInfo">Tidak ada lembur</div>
+                    </div>
+
+                    <div class="field-group">
+                        <span class="field-label">Keterangan</span>
+                        <textarea id="keterangan" class="notes-input" rows="2" placeholder="Tulis keterangan..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="saveBtn" class="btn-save" onclick="saveData()">Simpan Presensi</button>
+                        <button class="btn-reset" onclick="resetModal()">Hapus / Ulang</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- =========================================================
+     AREA CETAK SLIP GAJI (@media print)
+     ========================================================= -->
+<div id="printSlip">
+    <div class="ps-head">
+        <div>
+            <div class="ps-title">SLIP GAJI KARYAWAN</div>
+            <div class="ps-sub">Absensi Kerja Pro - Dokumen Resmi</div>
+        </div>
+        <div class="ps-sub" id="psPeriode">-</div>
+    </div>
+    <div class="ps-grid">
+        <div>
+            <strong>Nama Karyawan:</strong> <span id="psName">-</span><br>
+            <strong>Jabatan:</strong> <span id="psRole">-</span>
+        </div>
+        <div>
+            <strong>Total Hadir (16-15):</strong> <span id="psHadir">0</span> Hari<br>
+            <strong>Lembur Bulan Lalu:</strong> <span id="psLemburJam">0</span> Jam
+        </div>
+    </div>
+    <table class="ps-table">
+        <thead>
+            <tr><th>Deskripsi Pendapatan</th><th style="width:180px;text-align:right;">Nominal (Rp)</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="psPokokDesc">Gaji Pokok</td>
+                <td style="text-align:right;" id="psPokokVal">0</td>
+            </tr>
+            <tr>
+                <td id="psLemburDesc">Uang Lemburan</td>
+                <td style="text-align:right;" id="psLemburVal">0</td>
+            </tr>
+            <tr class="ps-total">
+                <td>TOTAL ESTIMASI DITERIMA</td>
+                <td style="text-align:right;" id="psTotalVal">0</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="ps-foot" id="psFooter">Dicetak pada -</div>
+</div>
+
+<!-- =========================================================
+     BOTTOM NAVIGATION BAR (4 TAB: BERANDA, RINCIAN, RIWAYAT, AKUN)
+     ========================================================= -->
+<nav class="mobile-nav">
+    <button class="m-nav-btn active" onclick="scrollToSection('top', this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Beranda
+    </button>
+    <button class="m-nav-btn" onclick="openHadirDetail()">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Rincian
+    </button>
+    <button class="m-nav-btn" onclick="openHistoryModal()">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Riwayat
+    </button>
+    <button class="m-nav-btn" onclick="openAccountModal()">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Akun
+    </button>
+</nav>
+
+<!-- =========================================================
+     MODAL 1: RINCIAN KEHADIRAN (TERPADU DENGAN LEMBURAN)
+     ========================================================= -->
+<div class="modal-overlay" id="hadirModal" onclick="if(event.target===this) closeModal('hadirModal')">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div class="modal-title">Rincian Kehadiran</div>
+            <button class="btn-icon" onclick="closeModal('hadirModal')">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Grid 2x2: 4 Kartu Ringkasan Statistik -->
+        <div class="stats-grid-modal">
+            <div class="stat-card hadir">
+                <div class="stat-head">
+                    <span class="stat-label">Hadir</span>
+                    <span class="stat-badge">Periode</span>
+                </div>
+                <div class="stat-num"><span id="totalHadir">0</span><span class="stat-unit">Hari</span></div>
+            </div>
+            <div class="stat-card libur">
+                <div class="stat-head">
+                    <span class="stat-label">Libur</span>
+                    <span class="stat-badge">Off</span>
+                </div>
+                <div class="stat-num"><span id="totalLibur">0</span><span class="stat-unit">Hari</span></div>
+            </div>
+            <div class="stat-card lembur" onclick="scrollToLemburSection()">
+                <div class="stat-head">
+                    <span class="stat-label">Lemburan</span>
+                    <span class="stat-badge">Bulan Ini</span>
+                </div>
+                <div class="stat-num"><span id="totalJamLembur">0</span><span class="stat-unit">Jam</span></div>
+            </div>
+            <div class="stat-card sakit">
+                <div class="stat-head">
+                    <span class="stat-label">Sakit & Izin</span>
+                    <span class="stat-badge">Periode</span>
+                </div>
+                <div class="stat-num"><span id="totalSakitIzin">0</span><span class="stat-unit">Hari</span></div>
+            </div>
+        </div>
+
+        <div class="salary-row"><span class="salary-row-label">Hadir</span><span class="salary-row-value" id="detHadir">0 Hari</span></div>
+        <div class="salary-row"><span class="salary-row-label">Libur</span><span class="salary-row-value" id="detLibur">0 Hari</span></div>
+        <div class="salary-row"><span class="salary-row-label">Sakit</span><span class="salary-row-value" id="detSakit">0 Hari</span></div>
+        <div class="salary-row"><span class="salary-row-label">Izin</span><span class="salary-row-value" id="detIzin">0 Hari</span></div>
+        <div class="salary-divider"></div>
+        <div class="salary-row">
+            <span class="salary-row-label" style="color:var(--text);font-weight:800;">Total Hadir (Periode Gaji)</span>
+            <span class="salary-row-value" style="color:var(--hadir);"><span id="detHadirGaji">0</span> Hari</span>
+        </div>
+
+        <!-- Bagian Rincian Lemburan -->
+        <div class="salary-divider" style="margin:18px 0 14px;"></div>
+        <div id="lemburDetailSection">
+            <div class="panel-head" style="margin-bottom:8px;">
+                <span class="panel-title">Rincian Lemburan (Bulan Ini)</span>
+            </div>
+            <div class="salary-row"><span class="salary-row-label">Lembur 1 Jam (Dihitung 1.5 Jam)</span><span class="salary-row-value" id="l15">0x (0 Jam)</span></div>
+            <div class="salary-row"><span class="salary-row-label">Lembur 2 Jam (Dihitung 2.5 Jam)</span><span class="salary-row-value" id="l25">0x (0 Jam)</span></div>
+            <div class="salary-row"><span class="salary-row-label">Lembur 3 Jam (Dihitung 4.5 Jam)</span><span class="salary-row-value" id="l45">0x (0 Jam)</span></div>
+            <div class="salary-row"><span class="salary-row-label">Lembur 4 Jam (Dihitung 5.5 Jam)</span><span class="salary-row-value" id="l55">0x (0 Jam)</span></div>
+            <div class="salary-divider"></div>
+            <div class="salary-row">
+                <span class="salary-row-label" style="color:var(--text);font-weight:800;">Total Jam Bulan Aktif</span>
+                <span class="salary-row-value" style="color:var(--primary);"><span id="totJamM">0</span> Jam</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MODAL 2: RIWAYAT & GPS (DENGAN SEARCH & FILTER)
+     ========================================================= -->
+<div class="modal-overlay" id="historyModal" onclick="if(event.target===this) closeModal('historyModal')">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div class="modal-title">Riwayat & GPS Bulan Ini</div>
+            <button class="btn-icon" onclick="closeModal('historyModal')">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="filter-bar">
+            <input type="text" id="historySearch" class="text-input" placeholder="Cari tanggal, status, atau catatan..." oninput="renderHistoryList()">
+            <div class="filter-chips" id="historyChips">
+                <button type="button" class="filter-chip active" data-filter="ALL" onclick="setHistoryFilter('ALL', this)">Semua</button>
+                <button type="button" class="filter-chip" data-filter="Hadir" onclick="setHistoryFilter('Hadir', this)">Hadir</button>
+                <button type="button" class="filter-chip" data-filter="Libur" onclick="setHistoryFilter('Libur', this)">Libur</button>
+                <button type="button" class="filter-chip" data-filter="Sakit" onclick="setHistoryFilter('Sakit', this)">Sakit</button>
+                <button type="button" class="filter-chip" data-filter="Izin" onclick="setHistoryFilter('Izin', this)">Izin</button>
+            </div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MODAL 3: GAYA & TAMPILAN
+     ========================================================= -->
+<div class="modal-overlay" id="styleModal" onclick="if(event.target===this) closeModal('styleModal')">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div class="modal-title">Gaya & Tampilan</div>
+            <button class="btn-icon" onclick="closeModal('styleModal')">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <span class="field-label">Warna Aksen UI</span>
+        <div class="accent-swatches" style="margin-bottom:12px;">
+            <button type="button" class="swatch-btn" data-accent="indigo" style="background:#4f46e5;" title="Indigo" onclick="setAccent('indigo')"></button>
+            <button type="button" class="swatch-btn" data-accent="emerald" style="background:#059669;" title="Emerald" onclick="setAccent('emerald')"></button>
+            <button type="button" class="swatch-btn" data-accent="rose" style="background:#e11d48;" title="Rose" onclick="setAccent('rose')"></button>
+            <button type="button" class="swatch-btn" data-accent="amber" style="background:#d97706;" title="Amber" onclick="setAccent('amber')"></button>
+            <button type="button" class="swatch-btn" data-accent="cyan" style="background:#0891b2;" title="Cyan" onclick="setAccent('cyan')"></button>
+        </div>
+
+        <div class="toggle-row">
+            <span>Mode Gelap (Dark Theme)</span>
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle" onchange="applyTheme(this.checked)">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="toggle-row">
+            <span>Efek Neon Glow Border</span>
+            <label class="switch">
+                <input type="checkbox" id="neonToggle" onchange="toggleNeonGlow(this.checked)">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MODAL 4: AKUN & PROFIL (GOOGLE SIGN-IN + BACKUP)
+     ========================================================= -->
+<div class="modal-overlay" id="accountModal" onclick="if(event.target===this) closeModal('accountModal')">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div class="modal-title">Akun & Profil</div>
+            <button class="btn-icon" onclick="closeModal('accountModal')">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Google Login & Cloud Sync -->
+        <div class="google-auth-box" id="googleAuthBox">
+            <div id="googleSignedOutView">
+                <div style="font-size:0.78rem;color:var(--text-sub);margin-bottom:10px;line-height:1.4;">
+                    Masuk dengan akun Google untuk menyinkronkan data presensi dan profil Anda ke cloud secara otomatis.
+                </div>
+                <button type="button" class="btn-google" onclick="loginWithGoogle()">
+                    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                        <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+                        <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+                        <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+                        <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+                    </svg>
+                    Masuk dengan Google
+                </button>
+            </div>
+            <div id="googleSignedInView" style="display:none;">
+                <div class="google-user-row">
+                    <div class="google-avatar" id="googleUserAvatar">AM</div>
+                    <div class="google-user-meta">
+                        <div class="google-user-name" id="googleUserName">-</div>
+                        <div class="google-user-email" id="googleUserEmail">-</div>
+                    </div>
+                </div>
+                <button type="button" class="btn-logout" onclick="logoutGoogle()">Keluar</button>
+            </div>
+        </div>
+
+        <div class="field-group">
+            <span class="field-label">Nama Karyawan</span>
+            <input type="text" id="inputEmpName" class="text-input" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="field-group">
+            <span class="field-label">Posisi / Jabatan</span>
+            <input type="text" id="inputEmpRole" class="text-input" placeholder="Masukkan posisi">
+        </div>
+        <button class="btn-save" style="width:100%;" onclick="saveProfile()">Simpan Profil</button>
+
+        <div class="salary-divider" style="margin:18px 0 12px;"></div>
+        <span class="field-label">Cadangkan & Pulihkan Data (JSON)</span>
+        <div class="backup-row">
+            <button class="btn-outline" onclick="exportJSON()">Ekspor Backup JSON</button>
+            <label class="btn-outline" style="cursor:pointer;">
+                Impor Backup JSON
+                <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)">
+            </label>
+        </div>
+    </div>
+</div>
+
+<script>
+    // =========================================================
+    // 1. KONFIGURASI TARIF & DATA CONTOH REALISTIS (NOV & DES 2026)
+    // =========================================================
+    const DAILY_RATE      = 272900;
+    const LEMBUR_RATES    = { 0: 0, 1: 49689, 2: 82815, 3: 149067, 4: 182193 };
+    const LEMBUR_DURATION = { 0: 0, 1: 1.5,   2: 2.5,   3: 4.5,    4: 5.5 };
+    const monthsName      = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    const monthsShort     = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agt","Sep","Okt","Nov","Des"];
+    const daysName        = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+
+    const DEFAULT_PROFILE = { name: "Adrian Maulana", role: "Karyawan" };
+
+    function createSampleData() {
+        return {
+            // Data November 2026 (periode gaji 16 Nov - 15 Des & lemburan Nov dibayar di Des)
+            "2026-10-16": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 1, lemburBayaran: 49689, keterangan: "Monitoring server rutin", lat: -6.3569, lng: 106.2500 },
+            "2026-10-17": { status: "Hadir", masuk: "08:05", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: -6.3569, lng: 106.2500 },
+            "2026-10-18": { status: "Hadir", masuk: "07:55", keluar: "19:00", lembur: 2, lemburBayaran: 82815, keterangan: "Penyelesaian laporan bulanan", lat: -6.3569, lng: 106.2500 },
+            "2026-10-19": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-10-20": { status: "Hadir", masuk: "08:02", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-10-21": { status: "Libur", masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Akhir pekan", lat: null, lng: null },
+            "2026-10-23": { status: "Hadir", masuk: "08:00", keluar: "20:00", lembur: 3, lemburBayaran: 149067, keterangan: "Audit inventaris", lat: -6.3569, lng: 106.2500 },
+            "2026-10-24": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-10-25": { status: "Hadir", masuk: "08:10", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-10-26": { status: "Hadir", masuk: "07:58", keluar: "18:30", lembur: 1, lemburBayaran: 49689, keterangan: "Koordinasi tim", lat: -6.3569, lng: 106.2500 },
+            "2026-10-27": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-10-30": { status: "Hadir", masuk: "08:00", keluar: "19:00", lembur: 2, lemburBayaran: 82815, keterangan: "Tutup buku akhir bulan", lat: -6.3569, lng: 106.2500 },
+
+            // Data Desember 2026 (bulan aktif)
+            "2026-11-1":  { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "Briefing awal bulan", lat: -6.3569, lng: 106.2500 },
+            "2026-11-2":  { status: "Hadir", masuk: "07:56", keluar: "19:00", lembur: 2, lemburBayaran: 82815, keterangan: "Update sistem internal", lat: -6.3569, lng: 106.2500 },
+            "2026-11-3":  { status: "Hadir", masuk: "08:04", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-11-4":  { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-11-5":  { status: "Libur", masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Libur akhir pekan", lat: null, lng: null },
+            "2026-11-7":  { status: "Hadir", masuk: "08:00", keluar: "18:30", lembur: 1, lemburBayaran: 49689, keterangan: "Backup data mingguan", lat: -6.3569, lng: 106.2500 },
+            "2026-11-8":  { status: "Hadir", masuk: "08:02", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-11-9":  { status: "Sakit", masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Istirahat demam ringan", lat: null, lng: null },
+            "2026-11-10": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-11-11": { status: "Hadir", masuk: "07:55", keluar: "20:00", lembur: 3, lemburBayaran: 149067, keterangan: "Persiapan rilis Q4", lat: -6.3569, lng: 106.2500 },
+            "2026-11-12": { status: "Libur", masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Libur akhir pekan", lat: null, lng: null },
+            "2026-11-14": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
+            "2026-11-15": { status: "Izin",  masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Keperluan keluarga", lat: null, lng: null },
+            "2026-11-16": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "Mulai periode gaji baru", lat: -6.3569, lng: 106.2500 },
+            "2026-11-17": { status: "Hadir", masuk: "08:01", keluar: "18:30", lembur: 1, lemburBayaran: 49689, keterangan: "Perawatan rutin", lat: -6.3569, lng: 106.2500 },
+            "2026-11-18": { status: "Hadir", masuk: "07:58", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null }
+        };
+    }
+
+    // =========================================================
+    // 2. STATE GLOBAL & STORAGE AMAN (localStorage)
+    // =========================================================
+    let appData = {};
+    let profile = { ...DEFAULT_PROFILE };
+    let activeKey = "";
+    let currentLembur = 0;
+    let currentLat = null;
+    let currentLng = null;
+    let historyFilter = "ALL";
+    window.currentUser = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    function safeGetStorage(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch { /* abaikan jika dibatasi */ }
+    }
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+    }
+
+    function loadStorage() {
+        try {
+            const rawData = safeGetStorage('absensiProData');
+            if (rawData) {
+                const parsed = JSON.parse(rawData);
+                appData = (parsed && typeof parsed === 'object') ? parsed : createSampleData();
+            } else {
+                appData = createSampleData();
+                safeSetStorage('absensiProData', JSON.stringify(appData));
+            }
+            const rawProf = safeGetStorage('absensiProProfile');
+            if (rawProf) {
+                const parsed = JSON.parse(rawProf);
+                profile = {
+                    name: (parsed && parsed.name) ? parsed.name : DEFAULT_PROFILE.name,
+                    role: (parsed && parsed.role) ? parsed.role : DEFAULT_PROFILE.role
+                };
+            }
+        } catch {
+            appData = createSampleData();
+            profile = { ...DEFAULT_PROFILE };
+        }
+    }
+    loadStorage();
+
+    // =========================================================
+    // 3. TOAST NOTIFICATION (PENGGANTI ALERT)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // =========================================================
+    // 4. INISIALISASI DROPDOWN BULAN/TAHUN & JAM REALTIME
+    // =========================================================
+    const monthSelect = $('monthSelect');
+    const yearSelect  = $('yearSelect');
+    monthsName.forEach((m, i) => monthSelect.options.add(new Option(m, i)));
+    for (let y = 2024; y <= 2035; y++) yearSelect.options.add(new Option(y, y));
+
+    const savedView = (() => {
+        try { return JSON.parse(safeGetStorage('absensiProView')) || {}; }
+        catch { return {}; }
+    })();
+
+    const todayObj = new Date();
+    monthSelect.value = (savedView.month !== undefined) ? savedView.month : 11;   // Default Desember 2026
+    yearSelect.value  = (savedView.year !== undefined) ? savedView.year : 2026;
+
+    function updateLiveClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        const dayName = daysName[now.getDay()];
+        const dateNum = now.getDate();
+        const monthName = monthsName[now.getMonth()];
+        const yearNum = now.getFullYear();
+
+        const timeEl = $('liveClockTime');
+        const dateEl = $('liveClockDate');
+        if (timeEl) timeEl.textContent = `${hh}:${mm}:${ss} WIB`;
+        if (dateEl) dateEl.textContent = `${dayName}, ${dateNum} ${monthName} ${yearNum}`;
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+
+    // =========================================================
+    // 5. GAYA, TEMA, AKSEN, NEON GLOW, PROFIL, NOTIFIKASI & GPS
+    // =========================================================
+    function applyTheme(isDark) {
+        document.body.classList.toggle('dark-theme', Boolean(isDark));
+        safeSetStorage('absensiProTheme', isDark ? 'dark' : 'light');
+        const dmToggle = $('darkModeToggle');
+        if (dmToggle) dmToggle.checked = Boolean(isDark);
+        const iconSun = $('iconSun');
+        if (iconSun) {
+            iconSun.innerHTML = isDark
+                ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'
+                : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+        }
+    }
+
+    function toggleTheme() {
+        applyTheme(!document.body.classList.contains('dark-theme'));
+    }
+
+    function setAccent(accent) {
+        const valid = ['indigo', 'emerald', 'rose', 'amber', 'cyan'];
+        const chosen = valid.includes(accent) ? accent : 'indigo';
+        document.body.setAttribute('data-accent', chosen);
+        safeSetStorage('absensiProAccent', chosen);
+        document.querySelectorAll('.swatch-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.accent === chosen);
+        });
+    }
+
+    function toggleNeonGlow(forceState) {
+        const next = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('neon-glow');
+        document.body.classList.toggle('neon-glow', next);
+        safeSetStorage('absensiProNeon', next ? '1' : '0');
+        const neonToggle = $('neonToggle');
+        if (neonToggle) neonToggle.checked = next;
+        const btnNeonTop = $('btnNeonTop');
+        if (btnNeonTop) btnNeonTop.classList.toggle('active-toggle', next);
+        if (typeof forceState !== 'boolean') {
+            showToast(next ? 'Efek Neon Glow Border aktif.' : 'Efek Neon Glow Border dimatikan.');
+        }
+    }
+
+    // Terapkan preferensi tersimpan
+    if (safeGetStorage('absensiProTheme') === 'dark') applyTheme(true);
+    setAccent(safeGetStorage('absensiProAccent') || 'indigo');
+    if (safeGetStorage('absensiProNeon') === '1') toggleNeonGlow(true);
+
+    function renderProfile() {
+        const user = window.currentUser || null;
+        const name = (profile.name || DEFAULT_PROFILE.name).trim();
+        const role = (profile.role || DEFAULT_PROFILE.role).trim();
+        const parts = name.split(/\s+/);
+        const initials = parts.length >= 2
+            ? (parts[0][0] + parts[1][0]).toUpperCase()
+            : name.slice(0, 2).toUpperCase();
+
+        const sbName = $('sidebarName');
+        const sbRole = $('sidebarRole');
+        if (sbName) sbName.textContent = name;
+        if (sbRole) sbRole.textContent = user ? (user.email || role) : role;
+
+        const sidebarAvatar = $('sidebarAvatar');
+        if (sidebarAvatar) {
+            if (user && user.photoURL) {
+                sidebarAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" onerror="this.parentElement.textContent='${initials || 'AM'}'">`;
+            } else {
+                sidebarAvatar.textContent = initials || 'AM';
+            }
+        }
+
+        const gOut = $('googleSignedOutView');
+        const gIn = $('googleSignedInView');
+        if (gOut && gIn) {
+            if (user) {
+                gOut.style.display = 'none';
+                gIn.style.display = 'block';
+                $('googleUserName').textContent = user.displayName || name;
+                $('googleUserEmail').textContent = user.email || '';
+                const gAvatar = $('googleUserAvatar');
+                if (gAvatar) {
+                    if (user.photoURL) {
+                        gAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.parentElement.textContent='${initials || 'AM'}'">`;
+                    } else {
+                        gAvatar.textContent = initials || 'AM';
+                    }
+                }
+            } else {
+                gOut.style.display = 'block';
+                gIn.style.display = 'none';
+            }
+        }
+    }
+    renderProfile();
+
+    function toggleSyncMode() {
+        const pill = $('syncStatus');
+        const txt = $('syncText');
+        if (!pill || !txt) return;
+        const isOffline = pill.classList.toggle('offline');
+        txt.textContent = isOffline ? 'Mode Offline' : (window.currentUser ? 'Tersinkron Cloud' : 'Tersimpan Lokal');
+        showToast(isOffline ? 'Beralih ke Mode Offline' : 'Mode Sinkronisasi Aktif');
+    }
+
+    function enableNotifications() {
+        if (!("Notification" in window)) {
+            showToast("Browser ini belum mendukung notifikasi sistem.");
+            return;
+        }
+        if (Notification.permission === "granted") {
+            showToast("Pengingat absensi sudah aktif.");
+            return;
+        }
+        Notification.requestPermission().then(permission => {
+            showToast(permission === "granted" ? "Pengingat absensi berhasil diaktifkan." : "Izin notifikasi ditolak.");
+        }).catch(() => showToast("Izin notifikasi tidak tersedia."));
+    }
+
+    function dapatkanLokasi() {
+        const stat = $('locStatus');
+        if (!stat) return;
+        if (!navigator.geolocation) {
+            stat.textContent = "GPS tidak didukung browser.";
+            showToast("Perangkat tidak mendukung GPS.");
+            return;
+        }
+        stat.textContent = "Mencari koordinat...";
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                currentLat = pos.coords.latitude;
+                currentLng = pos.coords.longitude;
+                stat.innerHTML = `<a href="https://maps.google.com/?q=${currentLat},${currentLng}" target="_blank" rel="noopener">Maps (${currentLat.toFixed(4)}, ${currentLng.toFixed(4)})</a>`;
+                showToast("Lokasi GPS berhasil direkam.");
+            },
+            () => {
+                stat.textContent = "Gagal mendapatkan lokasi.";
+                showToast("Pastikan izin GPS aktif di perangkat.");
+            },
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
+    }
+
+    // =========================================================
+    // 6. NAVIGASI, MODAL TERPISAH, FILTER RIWAYAT & BOTTOM SHEET
+    // =========================================================
+    function scrollToSection(id, btn) {
+        if (btn) {
+            const parent = btn.closest('nav');
+            if (parent) {
+                parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+        }
+        const el = $(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openModal(id) { const el = $(id); if (el) el.classList.add('active'); }
+    function closeModal(id) { const el = $(id); if (el) el.classList.remove('active'); }
+
+    function scrollToLemburSection() {
+        const sec = $('lemburDetailSection');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openHadirDetail() { openModal('hadirModal'); }
+    function openLemburDetail() {
+        openModal('hadirModal');
+        setTimeout(scrollToLemburSection, 80);
+    }
+
+    function openStyleModal() {
+        const dmToggle = $('darkModeToggle');
+        const neonToggle = $('neonToggle');
+        if (dmToggle) dmToggle.checked = document.body.classList.contains('dark-theme');
+        if (neonToggle) neonToggle.checked = document.body.classList.contains('neon-glow');
+        openModal('styleModal');
+    }
+
+    function openAccountModal() {
+        const nameInput = $('inputEmpName');
+        const roleInput = $('inputEmpRole');
+        if (nameInput) nameInput.value = profile.name || DEFAULT_PROFILE.name;
+        if (roleInput) roleInput.value = profile.role || DEFAULT_PROFILE.role;
+        renderProfile();
+        openModal('accountModal');
+    }
+
+    function saveProfile() {
+        const name = $('inputEmpName').value.trim();
+        const role = $('inputEmpRole').value.trim();
+        if (!name) {
+            showToast("Nama karyawan tidak boleh kosong.");
+            return;
+        }
+        profile = { name, role: role || "Karyawan" };
+        safeSetStorage('absensiProProfile', JSON.stringify(profile));
+        if (typeof window.syncCloudState === 'function') window.syncCloudState();
+        renderProfile();
+        closeModal('accountModal');
+        showToast("Profil berhasil disimpan.");
+    }
+
+    function setHistoryFilter(val, btn) {
+        historyFilter = val;
+        document.querySelectorAll('#historyChips .filter-chip').forEach(c => c.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderHistoryList();
+    }
+
+    function openHistoryModal() {
+        const searchEl = $('historySearch');
+        if (searchEl) searchEl.value = '';
+        historyFilter = 'ALL';
+        document.querySelectorAll('#historyChips .filter-chip').forEach(c => {
+            c.classList.toggle('active', c.dataset.filter === 'ALL');
+        });
+        renderHistoryList();
+        openModal('historyModal');
+    }
+
+    function renderHistoryList() {
+        const m = parseInt(monthSelect.value, 10);
+        const y = parseInt(yearSelect.value, 10);
+        const totalDays = new Date(y, m + 1, 0).getDate();
+        const list = $('historyList');
+        if (!list) return;
+        const q = ($('historySearch').value || '').trim().toLowerCase();
+        list.innerHTML = '';
+
+        let count = 0;
+        for (let i = totalDays; i >= 1; i--) {
+            const key = `${y}-${m}-${i}`;
+            const d = appData[key];
+            if (!d) continue;
+            if (historyFilter !== 'ALL' && d.status !== historyFilter) continue;
+
+            const tglStr = `${i} ${monthsName[m]} ${y}`;
+            const hay = `${tglStr} ${d.status} ${d.keterangan || ''}`.toLowerCase();
+            if (q && !hay.includes(q)) continue;
+
+            count++;
+            const waktu = (d.masuk || d.keluar) ? `${d.masuk || '--:--'} - ${d.keluar || '--:--'}` : 'Tidak ada jam';
+            const lemburTxt = d.lembur > 0 ? ` | Lembur ${d.lembur} jam` : '';
+            const noteTxt = d.keterangan ? `<span>Catatan: ${escapeHtml(d.keterangan)}</span>` : '';
+            const gpsTxt = d.lat
+                ? `<span>GPS: <a href="https://maps.google.com/?q=${d.lat},${d.lng}" target="_blank" rel="noopener" style="color:var(--izin);font-weight:700;text-decoration:none;">Lihat Peta</a></span>`
+                : '';
+
+            list.innerHTML += `
+                <div class="history-item">
+                    <div>
+                        <strong>${tglStr}</strong>
+                        <span>${waktu}${lemburTxt}</span>
+                        ${noteTxt}
+                        ${gpsTxt}
+                    </div>
+                    <span class="history-badge ${d.status}">${d.status}</span>
+                </div>`;
+        }
+
+        if (count === 0) {
+            list.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:20px;font-size:0.84rem;">Tidak ada riwayat presensi yang cocok.</div>`;
+        }
+    }
+
+    function exportJSON() {
+        try {
+            const payload = { profile, appData, exportedAt: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Backup_Absensi_Kerja_Pro.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Backup JSON berhasil diunduh.");
+        } catch {
+            showToast("Gagal mengekspor data JSON.");
+        }
+    }
+
+    function importJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (parsed.appData && typeof parsed.appData === 'object') {
+                    appData = parsed.appData;
+                    safeSetStorage('absensiProData', JSON.stringify(appData));
+                }
+                if (parsed.profile && parsed.profile.name) {
+                    profile = {
+                        name: parsed.profile.name || DEFAULT_PROFILE.name,
+                        role: parsed.profile.role || DEFAULT_PROFILE.role
+                    };
+                    safeSetStorage('absensiProProfile', JSON.stringify(profile));
+                    renderProfile();
+                }
+                if (typeof window.syncCloudState === 'function') window.syncCloudState();
+                renderCalendar();
+                closeModal('accountModal');
+                showToast("Backup data berhasil dipulihkan.");
+            } catch {
+                showToast("Format file JSON tidak valid.");
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    }
+
+    function openEditorSheet() {
+        if (window.innerWidth <= 1120) {
+            $('editorPanel').classList.add('sheet-open');
+            $('editorBackdrop').classList.add('active');
+        }
+    }
+    function closeEditorSheet() {
+        $('editorPanel').classList.remove('sheet-open');
+        $('editorBackdrop').classList.remove('active');
+    }
+
+    // =========================================================
+    // 7. EKSPOR EXCEL (.xlsx) & CETAK PDF SLIP GAJI
+    // =========================================================
+    function getPrevMonthLemburJam(m, y) {
+        let prevMonth = m - 1, prevYear = y;
+        if (prevMonth < 0) { prevMonth = 11; prevYear = y - 1; }
+        const lastDayPrev = new Date(prevYear, prevMonth + 1, 0).getDate();
+        let totalJam = 0;
+        for (let i = 1; i <= lastDayPrev; i++) {
+            const d = appData[`${prevYear}-${prevMonth}-${i}`];
+            if (d && d.lembur) totalJam += LEMBUR_DURATION[d.lembur] || 0;
+        }
+        return { prevMonth, prevYear, totalJam };
+    }
+
+    function generateExcel() {
+        if (typeof XLSX === 'undefined') {
+            showToast("Library Excel sedang dimuat, coba sebentar lagi.");
+            return;
+        }
+        const m = parseInt(monthSelect.value, 10);
+        const y = parseInt(yearSelect.value, 10);
+        const periode = $('periodeGaji').textContent;
+        const hadirHari = $('detHadirGaji').textContent;
+        const { prevMonth, prevYear, totalJam } = getPrevMonthLemburJam(m, y);
+
+        const gajiPokok = $('gajiPokokVal').textContent;
+        const gajiLembur = $('totalLemburVal').textContent;
+        const gajiTotal = $('totalGaji').textContent;
+
+        const now = new Date();
+        const tglCetak = `${now.getDate()} ${monthsName[now.getMonth()]} ${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+        const wsData = [
+            ["SLIP GAJI KARYAWAN", "", "", ""],
+            ["Periode:", periode, "", ""],
+            ["", "", "", ""],
+            ["Informasi Karyawan", "", "Rincian Kehadiran", ""],
+            ["Nama:", profile.name, "Total Hadir:", `${hadirHari} Hari`],
+            ["Posisi:", profile.role, "Total Lembur (Bln Lalu):", `${totalJam} Jam`],
+            ["", "", "", ""],
+            ["DESKRIPSI PENDAPATAN", "", "", "NOMINAL (Rp)"],
+            [`Gaji Pokok (@ Rp 272.900 x ${hadirHari} hari)`, "", "", gajiPokok],
+            [`Uang Lemburan (${monthsName[prevMonth]} ${prevYear})`, "", "", gajiLembur],
+            ["TOTAL ESTIMASI DITERIMA", "", "", gajiTotal],
+            ["", "", "", ""],
+            [`Dicetak oleh Absensi Kerja Pro pada: ${tglCetak}`, "", "", ""]
+        ];
+
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        ws['!merges'] = [
+            { s: { r: 0, c: 0 }, e: { r: 0, c: 3 } },
+            { s: { r: 1, c: 1 }, e: { r: 1, c: 3 } },
+            { s: { r: 3, c: 0 }, e: { r: 3, c: 1 } },
+            { s: { r: 3, c: 2 }, e: { r: 3, c: 3 } },
+            { s: { r: 7, c: 0 }, e: { r: 7, c: 2 } },
+            { s: { r: 8, c: 0 }, e: { r: 8, c: 2 } },
+            { s: { r: 9, c: 0 }, e: { r: 9, c: 2 } },
+            { s: { r: 10, c: 0 }, e: { r: 10, c: 2 } },
+            { s: { r: 12, c: 0 }, e: { r: 12, c: 3 } }
+        ];
+        ws['!cols'] = [{ wch: 20 }, { wch: 26 }, { wch: 24 }, { wch: 20 }];
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Slip Gaji");
+        XLSX.writeFile(wb, `Slip_Gaji_${monthsName[m]}_${y}.xlsx`);
+        showToast("Slip Gaji Excel berhasil diunduh.");
+    }
+
+    function printSlipGaji() {
+        const m = parseInt(monthSelect.value, 10);
+        const y = parseInt(yearSelect.value, 10);
+        const { prevMonth, prevYear, totalJam } = getPrevMonthLemburJam(m, y);
+        const hadirHari = $('detHadirGaji').textContent;
+
+        $('psPeriode').textContent = `Periode: ${$('periodeGaji').textContent}`;
+        $('psName').textContent = profile.name;
+        $('psRole').textContent = profile.role;
+        $('psHadir').textContent = hadirHari;
+        $('psLemburJam').textContent = totalJam;
+        $('psPokokDesc').textContent = `Gaji Pokok (@ Rp 272.900 x ${hadirHari} hari)`;
+        $('psPokokVal').textContent = $('gajiPokokVal').textContent;
+        $('psLemburDesc').textContent = `Uang Lemburan (${monthsName[prevMonth]} ${prevYear})`;
+        $('psLemburVal').textContent = $('totalLemburVal').textContent;
+        $('psTotalVal').textContent = $('totalGaji').textContent;
+
+        const now = new Date();
+        $('psFooter').textContent = `Dicetak oleh Absensi Kerja Pro pada ${now.getDate()} ${monthsName[now.getMonth()]} ${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        window.print();
+    }
+
+    // =========================================================
+    // 8. KALENDER, SWIPE GESTURE, QUICK MARK & FORM PRESENSI
+    // =========================================================
+    function setPill(val) {
+        document.querySelectorAll('.status-pill').forEach(p => {
+            p.className = 'status-pill' + (p.dataset.val === val ? ` active-${val}` : '');
+        });
+        $('statusSelect').value = val;
+    }
+    function clearPills() {
+        document.querySelectorAll('.status-pill').forEach(p => p.className = 'status-pill');
+        $('statusSelect').value = "";
+    }
+
+    function setLembur(val) {
+        currentLembur = val;
+        $('lemburSelect').value = val;
+        document.querySelectorAll('.lembur-pill').forEach(p => {
+            p.classList.toggle('active-lembur', parseInt(p.dataset.val, 10) === val);
+        });
+        const info = $('lemburInfo');
+        if (val === 0) {
+            info.textContent = 'Tidak ada lembur';
+            info.style.color = 'var(--text-sub)';
+        } else {
+            info.textContent = `Dihitung ${LEMBUR_DURATION[val]} Jam = Rp ${LEMBUR_RATES[val].toLocaleString('id-ID')}`;
+            info.style.color = 'var(--primary)';
+        }
+    }
+
+    function quickMarkHadir() {
+        setPill('Hadir');
+        $('jamMasuk').value = '08:00';
+        $('jamKeluar').value = '17:00';
+        setLembur(0);
+        saveData();
+    }
+    function quickMarkLibur() {
+        setPill('Libur');
+        $('jamMasuk').value = '';
+        $('jamKeluar').value = '';
+        setLembur(0);
+        saveData();
+    }
+
+    // Swipe kiri/kanan pada kalender untuk ganti bulan (HP/Android)
+    let touchStartX = 0;
+    const calSection = $('calendarSection');
+    if (calSection) {
+        calSection.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        calSection.addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].clientX - touchStartX;
+            if (diff < -55) triggerMonthChange(1);
+            else if (diff > 55) triggerMonthChange(-1);
+        }, { passive: true });
+    }
+
+    function triggerMonthChange(dir) {
+        let m = parseInt(monthSelect.value, 10) + dir;
+        let y = parseInt(yearSelect.value, 10);
+        if (m < 0) { m = 11; y--; }
+        else if (m > 11) { m = 0; y++; }
+        monthSelect.value = m;
+        yearSelect.value = y;
+        renderCalendar();
+    }
+
+    function goToday() {
+        const now = new Date();
+        monthSelect.value = now.getMonth();
+        yearSelect.value = now.getFullYear();
+        selectDate(`${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`, now.getDate(), now.getMonth(), now.getFullYear(), false);
+        showToast("Menampilkan bulan saat ini.");
+    }
+
+    function renderCalendar() {
+        const cal = $('calendar');
+        if (!cal) return;
+        cal.innerHTML = '';
+        const m = parseInt(monthSelect.value, 10);
+        const y = parseInt(yearSelect.value, 10);
+        const firstDay = new Date(y, m, 1).getDay();
+        const totalDays = new Date(y, m + 1, 0).getDate();
+
+        $('monthDisplay').textContent = monthsName[m];
+        $('yearDisplay').textContent = y;
+        safeSetStorage('absensiProView', JSON.stringify({ month: m, year: y }));
+
+        for (let e = 0; e < firstDay; e++) {
+            cal.innerHTML += `<div class="date-empty"></div>`;
+        }
+        for (let i = 1; i <= totalDays; i++) {
+            const key = `${y}-${m}-${i}`;
+            const data = appData[key];
+            const isSelected = key === activeKey ? ' selected' : '';
+            const cls = 'date-box' + (data ? ` status-${data.status}` : '') + isSelected;
+
+            const otBadge = (data && data.lembur > 0) ? `<span class="date-ot">+${data.lembur}j</span>` : '';
+            const noteDot = (data && data.keterangan && data.keterangan.trim() !== '') ? `<span class="date-note-dot" title="Ada keterangan"></span>` : '';
+            const statusText = data ? `<span class="date-status-tag">${data.status}${noteDot}</span>` : '';
+            const timeText = (data && (data.masuk || data.keluar)) ? `<div class="date-time">${data.masuk || '--:--'} - ${data.keluar || '--:--'}</div>` : '';
+
+            cal.innerHTML += `
+                <div class="${cls}" onclick="selectDate('${key}', ${i}, ${m}, ${y}, true)">
+                    <div class="date-top">
+                        <span class="date-num">${i}</span>
+                        ${otBadge}
+                    </div>
+                    <div>
+                        ${statusText}
+                        ${timeText}
+                    </div>
+                </div>`;
+        }
+        updateStats(m, y);
+    }
+
+    function selectDate(key, day, m, y, shouldOpenSheet) {
+        activeKey = key;
+        const data = appData[key];
+        $('modalDate').textContent = `Presensi: ${day} ${monthsName[m]} ${y}`;
+        if (data && data.status) setPill(data.status); else clearPills();
+        $('jamMasuk').value = (data && data.masuk) || "";
+        $('jamKeluar').value = (data && data.keluar) || "";
+        setLembur((data && data.lembur) || 0);
+        $('keterangan').value = (data && data.keterangan) || "";
+
+        currentLat = (data && data.lat) || null;
+        currentLng = (data && data.lng) || null;
+        $('locStatus').innerHTML = currentLat
+            ? `<a href="https://maps.google.com/?q=${currentLat},${currentLng}" target="_blank" rel="noopener">Lokasi Tersimpan</a>`
+            : "Belum direkam";
+
+        renderCalendar();
+        if (shouldOpenSheet) openEditorSheet();
+    }
+
+    function resetModal() {
+        clearPills();
+        $('jamMasuk').value = "";
+        $('jamKeluar').value = "";
+        setLembur(0);
+        $('keterangan').value = "";
+        currentLat = null;
+        currentLng = null;
+        $('locStatus').textContent = "Belum direkam";
+        showToast("Form direset. Klik Simpan untuk menghapus data tanggal.");
+    }
+
+    function saveData() {
+        if (!activeKey) {
+            showToast("Pilih tanggal di kalender terlebih dahulu.");
+            return;
+        }
+        const status = $('statusSelect').value;
+        const jamMasuk = $('jamMasuk').value;
+
+        if (status === "Hadir" && jamMasuk === "") {
+            showToast("Status Hadir wajib mengisi Jam Masuk.");
+            return;
+        }
+
+        if (status === "") {
+            delete appData[activeKey];
+            showToast("Data presensi tanggal ini dihapus.");
+        } else {
+            appData[activeKey] = {
+                status: status,
+                masuk: jamMasuk,
+                keluar: $('jamKeluar').value,
+                lembur: currentLembur,
+                lemburBayaran: LEMBUR_RATES[currentLembur],
+                keterangan: $('keterangan').value.trim(),
+                lat: currentLat,
+                lng: currentLng
+            };
+            showToast("Presensi berhasil disimpan.");
+        }
+
+        safeSetStorage('absensiProData', JSON.stringify(appData));
+        if (typeof window.syncCloudState === 'function') window.syncCloudState();
+        renderCalendar();
+        closeEditorSheet();
+    }
+
+    // =========================================================
+    // 9. STATISTIK, GAJI (PERIODE 16-15) & LEMBUR
+    // =========================================================
+    function updateStats(m, y) {
+        let hadirGaji = 0, liburGaji = 0, sakitGaji = 0, izinGaji = 0;
+        const startGaji = new Date(y, m - 1, 16);
+        const endGaji   = new Date(y, m, 15);
+
+        for (let d = new Date(startGaji); d <= endGaji; d.setDate(d.getDate() + 1)) {
+            const data = appData[`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`];
+            if (!data) continue;
+            if (data.status === 'Hadir') hadirGaji++;
+            if (data.status === 'Libur') liburGaji++;
+            if (data.status === 'Sakit') sakitGaji++;
+            if (data.status === 'Izin')  izinGaji++;
+        }
+
+        $('totalHadir').textContent = hadirGaji;
+        $('totalLibur').textContent = liburGaji;
+        $('totalSakitIzin').textContent = sakitGaji + izinGaji;
+
+        $('detHadir').textContent = `${hadirGaji} Hari`;
+        $('detLibur').textContent = `${liburGaji} Hari`;
+        $('detSakit').textContent = `${sakitGaji} Hari`;
+        $('detIzin').textContent  = `${izinGaji} Hari`;
+        $('detHadirGaji').textContent = hadirGaji;
+
+        // Lemburan (Jam) di bulan aktif
+        let c15 = 0, c25 = 0, c45 = 0, c55 = 0, lemburJamAktif = 0;
+        const totalDaysActive = new Date(y, m + 1, 0).getDate();
+        for (let i = 1; i <= totalDaysActive; i++) {
+            const d = appData[`${y}-${m}-${i}`];
+            if (d && d.lembur) {
+                lemburJamAktif += LEMBUR_DURATION[d.lembur] || 0;
+                if (d.lembur === 1) c15++;
+                if (d.lembur === 2) c25++;
+                if (d.lembur === 3) c45++;
+                if (d.lembur === 4) c55++;
+            }
+        }
+
+        $('totalJamLembur').textContent = lemburJamAktif;
+        $('l15').textContent = `${c15}x (${c15 * 1.5} Jam)`;
+        $('l25').textContent = `${c25}x (${c25 * 2.5} Jam)`;
+        $('l45').textContent = `${c45}x (${c45 * 4.5} Jam)`;
+        $('l55').textContent = `${c55}x (${c55 * 5.5} Jam)`;
+        $('totJamM').textContent = lemburJamAktif;
+
+        // Uang Lemburan diambil dari bulan sebelumnya
+        let prevMonth = m - 1, prevYear = y;
+        if (prevMonth < 0) { prevMonth = 11; prevYear = y - 1; }
+        const lastDayPrev = new Date(prevYear, prevMonth + 1, 0).getDate();
+        let lemburUangPrev = 0;
+        for (let i = 1; i <= lastDayPrev; i++) {
+            const d = appData[`${prevYear}-${prevMonth}-${i}`];
+            if (d && d.lemburBayaran) lemburUangPrev += d.lemburBayaran;
+        }
+
+        const gajiPokok = hadirGaji * DAILY_RATE;
+        const totalGaji = gajiPokok + lemburUangPrev;
+        $('gajiPokokVal').textContent = gajiPokok.toLocaleString('id-ID');
+        $('totalLemburVal').textContent = lemburUangPrev.toLocaleString('id-ID');
+        $('totalGaji').textContent = totalGaji.toLocaleString('id-ID');
+
+        const pStart = `16 ${monthsShort[startGaji.getMonth()]}`;
+        const pEnd   = `15 ${monthsShort[endGaji.getMonth()]}`;
+        $('periodeGaji').textContent = `${pStart} - ${pEnd}`;
+        $('periodeTop').textContent = `Periode Gaji: ${pStart} - ${pEnd}`;
+        $('lemburLabel').textContent = `Lemburan (1-${lastDayPrev} ${monthsShort[prevMonth]})`;
+    }
+
+    // Fallback aman untuk fungsi Google Auth sebelum module dimuat
+    window.syncCloudState = window.syncCloudState || function () {};
+    window.loginWithGoogle = window.loginWithGoogle || function () {
+        showToast('Konfigurasi Google Sign-In belum aktif. Data tetap tersimpan lokal.');
+    };
+    window.logoutGoogle = window.logoutGoogle || function () {
+        window.currentUser = null;
+        renderProfile();
+        showToast('Anda keluar dari sesi.');
+    };
+
+    // Inisialisasi awal tanpa membuka bottom sheet otomatis di mobile
+    const initM = parseInt(monthSelect.value, 10);
+    const initY = parseInt(yearSelect.value, 10);
+    const initD = (initM === todayObj.getMonth() && initY === todayObj.getFullYear()) ? todayObj.getDate() : 16;
+    selectDate(`${initY}-${initM}-${initD}`, initD, initM, initY, false);
+</script>
+
+<!-- Firebase Authentication (Google Sign-In) & Cloud Firestore Sync (aman dengan try/catch) -->
+<script type="module">
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    let auth = null;
+    let db = null;
+    let provider = null;
+
+    function updateSyncPill(isCloud) {
+        const pill = document.getElementById('syncStatus');
+        const txt = document.getElementById('syncText');
+        if (!pill || !txt) return;
+        if (isCloud) {
+            pill.classList.remove('offline');
+            txt.textContent = 'Tersinkron Cloud';
+        } else {
+            txt.textContent = 'Tersimpan Lokal';
+        }
+    }
+
+    async function initFirebaseSafely() {
+        try {
+            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                return;
+            }
+            const firebaseConfig = JSON.parse(__firebase_config);
+            const [appMod, authMod, fsMod] = await Promise.all([
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+            ]);
+
+            const fbApp = appMod.initializeApp(firebaseConfig);
+            auth = authMod.getAuth(fbApp);
+            db = fsMod.getFirestore(fbApp);
+            provider = new authMod.GoogleAuthProvider();
+
+            window.syncCloudState = async function () {
+                if (!db || !window.currentUser) return;
+                try {
+                    const stateRef = fsMod.doc(db, 'artifacts', appId, 'users', window.currentUser.uid, 'absensi', 'state');
+                    await fsMod.setDoc(stateRef, {
+                        appData,
+                        profile,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                    updateSyncPill(true);
+                } catch (err) {
+                    console.warn('Gagal sinkronisasi ke cloud:', err);
+                }
+            };
+
+            window.loginWithGoogle = async function () {
+                if (!auth || !provider) {
+                    if (typeof showToast === 'function') {
+                        showToast('Konfigurasi Google Sign-In belum aktif. Data tetap tersimpan lokal.');
+                    }
+                    return;
+                }
+                try {
+                    const result = await authMod.signInWithPopup(auth, provider);
+                    window.currentUser = result.user;
+                    if (typeof showToast === 'function') {
+                        showToast(`Berhasil masuk sebagai ${result.user.displayName || result.user.email}`);
+                    }
+                } catch (err) {
+                    if (typeof showToast === 'function') {
+                        showToast('Gagal masuk dengan Google. Coba lagi.');
+                    }
+                    console.warn(err);
+                }
+            };
+
+            window.logoutGoogle = async function () {
+                if (!auth) return;
+                try {
+                    await authMod.signOut(auth);
+                    window.currentUser = null;
+                    updateSyncPill(false);
+                    if (typeof renderProfile === 'function') renderProfile();
+                    if (typeof showToast === 'function') {
+                        showToast('Anda telah keluar dari akun Google.');
+                    }
+                } catch (err) {
+                    if (typeof showToast === 'function') {
+                        showToast('Gagal keluar dari akun.');
+                    }
+                    console.warn(err);
+                }
+            };
+
+            authMod.onAuthStateChanged(auth, async (user) => {
+                window.currentUser = user || null;
+                if (user) {
+                    if (!profile.name || profile.name === DEFAULT_PROFILE.name) {
+                        if (user.displayName) profile.name = user.displayName;
+                    }
+                    try {
+                        const stateRef = fsMod.doc(db, 'artifacts', appId, 'users', user.uid, 'absensi', 'state');
+                        const snap = await fsMod.getDoc(stateRef);
+                        if (snap.exists()) {
+                            const remote = snap.data();
+                            if (remote.appData && typeof remote.appData === 'object') {
+                                appData = remote.appData;
+                                safeSetStorage('absensiProData', JSON.stringify(appData));
+                            }
+                            if (remote.profile && remote.profile.name) {
+                                profile = {
+                                    name: remote.profile.name,
+                                    role: remote.profile.role || DEFAULT_PROFILE.role
+                                };
+                                safeSetStorage('absensiProProfile', JSON.stringify(profile));
+                            }
+                        } else {
+                            await window.syncCloudState();
+                        }
+                        updateSyncPill(true);
+                    } catch (err) {
+                        console.warn('Gagal memuat data cloud:', err);
+                        updateSyncPill(false);
+                    }
+                } else {
+                    updateSyncPill(false);
+                }
+                if (typeof renderProfile === 'function') renderProfile();
+                if (typeof renderCalendar === 'function') renderCalendar();
+            });
+        } catch (err) {
+            console.warn('Firebase berjalan dalam mode lokal (offline/fallback):', err);
+            updateSyncPill(false);
+        }
+    }
+
+    initFirebaseSafely();
+</script>
+</body>
+</html>
