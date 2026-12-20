@@ -13,34 +13,8 @@
 
     <!-- Library SheetJS untuk Ekspor Excel (.xlsx) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyACr-Y_Sswjp4enHl8pKtHO1_q-6nclMS8",
-    authDomain: "kehadiran-kerja.firebaseapp.com",
-    databaseURL: "https://kehadiran-kerja-default-rtdb.firebaseio.com",
-    projectId: "kehadiran-kerja",
-    storageBucket: "kehadiran-kerja.firebasestorage.app",
-    messagingSenderId: "628568396399",
-    appId: "1:628568396399:web:648db93c8a2db61da5339a",
-    measurementId: "G-9WGG81JQQH"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
     <style>
-        /* =========================================================
-           1. VARIABEL TEMA, AKSEN DINAMIS & NEON GLOW
-           ========================================================= */
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
@@ -49,7 +23,6 @@
         }
 
         :root {
-            /* Light Theme - Frosted Glassmorphism */
             --bg-body:       #eef2f9;
             --bg-grad-a:     #dbeafe;
             --bg-grad-b:     #e0e7ff;
@@ -67,7 +40,6 @@
             --text-sub:      #64748b;
             --text-dim:      #94a3b8;
 
-            /* Default Accent: Indigo */
             --primary:       #4f46e5;
             --primary-2:     #7c3aed;
             --primary-rgb:   79, 70, 229;
@@ -91,7 +63,6 @@
             --izin-bd:       rgba(59, 130, 246, 0.38);
         }
 
-        /* 5 Pilihan Warna Aksen Dinamis */
         [data-accent="indigo"] {
             --primary: #4f46e5; --primary-2: #7c3aed; --primary-rgb: 79, 70, 229;
             --primary-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
@@ -118,7 +89,6 @@
             --primary-bg: rgba(8, 145, 178, 0.12);
         }
 
-        /* Dark Theme */
         .dark-theme {
             --bg-body:       #090e1a;
             --bg-grad-a:     #1e1b4b;
@@ -143,7 +113,6 @@
             --izin:          #60a5fa;
         }
 
-        /* Efek Neon Glow Border Dinamis */
         body.neon-glow .glass {
             border-color: rgba(var(--primary-rgb), 0.42);
             box-shadow: 0 0 16px rgba(var(--primary-rgb), 0.16), var(--shadow);
@@ -175,9 +144,6 @@
             padding: 16px;
         }
 
-        /* =========================================================
-           2. GLASSMORPHISM UTILITY & SHELL LAYOUT
-           ========================================================= */
         .glass {
             background: var(--surface);
             backdrop-filter: blur(20px) saturate(1.4);
@@ -197,9 +163,6 @@
             align-items: start;
         }
 
-        /* =========================================================
-           3. SIDEBAR (DESKTOP)
-           ========================================================= */
         .sidebar {
             padding: 20px 14px;
             display: flex;
@@ -210,353 +173,134 @@
             min-height: calc(100vh - 32px);
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 4px 8px;
-        }
-
+        .brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px; }
         .brand-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
-            background: var(--primary-grad);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.35);
-            flex-shrink: 0;
+            width: 42px; height: 42px; border-radius: 13px;
+            background: var(--primary-grad); display: flex; align-items: center; justify-content: center;
+            color: #ffffff; box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.35); flex-shrink: 0;
         }
-
         .brand-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.2; }
         .brand-name { font-size: 1rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
         .brand-name span { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-sub); }
 
         .nav-menu { display: flex; flex-direction: column; gap: 5px; }
-
         .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding: 11px 14px;
-            border-radius: 14px;
-            border: none;
-            background: transparent;
-            color: var(--text-sub);
-            font-family: inherit;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.2s ease;
+            display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-radius: 14px;
+            border: none; background: transparent; color: var(--text-sub); font-family: inherit;
+            font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left; transition: all 0.2s ease;
         }
-
         .nav-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
         .nav-item:hover { background: var(--surface-sub); color: var(--text); }
         .nav-item.active {
-            background: var(--primary-grad);
-            color: #ffffff;
+            background: var(--primary-grad); color: #ffffff;
             box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.28);
         }
 
         .profile-card {
-            margin-top: auto;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px;
-            border-radius: 16px;
-            background: var(--surface-sub);
-            border: 1px solid var(--border-line);
-            cursor: pointer;
-            transition: 0.2s;
+            margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px;
+            border-radius: 16px; background: var(--surface-sub); border: 1px solid var(--border-line);
+            cursor: pointer; transition: 0.2s;
         }
-
         .profile-card:hover { border-color: var(--primary); }
-
         .avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: var(--primary-grad);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 0.84rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            overflow: hidden;
+            width: 38px; height: 38px; border-radius: 50%; background: var(--primary-grad);
+            color: #ffffff; font-weight: 800; font-size: 0.84rem; display: flex;
+            align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
         }
         .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-
         .profile-info { min-width: 0; }
         .profile-name { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .profile-role { font-size: 0.7rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* =========================================================
-           4. MAIN CONTENT & TOPBAR
-           ========================================================= */
         .main-area { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-
         .topbar {
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
+            padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap;
         }
-
         .topbar-eyebrow { font-size: 0.7rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
         .topbar-title { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
         .topbar-title em { font-style: normal; color: var(--primary); }
-
         .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
         .sync-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 7px 13px;
-            border-radius: 99px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            background: var(--hadir-bg);
-            border: 1px solid var(--hadir-bd);
-            color: var(--hadir);
-            cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 99px;
+            font-size: 0.72rem; font-weight: 700; background: var(--hadir-bg);
+            border: 1px solid var(--hadir-bd); color: var(--hadir); cursor: pointer;
         }
-
         .sync-pill .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--hadir);
+            width: 7px; height: 7px; border-radius: 50%; background: var(--hadir);
             box-shadow: 0 0 8px var(--hadir);
         }
-
-        .sync-pill.offline {
-            background: var(--surface-sub);
-            border-color: var(--border-line);
-            color: var(--text-sub);
-        }
+        .sync-pill.offline { background: var(--surface-sub); border-color: var(--border-line); color: var(--text-sub); }
         .sync-pill.offline .dot { background: var(--text-dim); box-shadow: none; }
 
         .btn-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            border: 1px solid var(--border-line);
-            background: var(--surface-sub);
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: 0.18s;
-            flex-shrink: 0;
+            width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--border-line);
+            background: var(--surface-sub); color: var(--text); display: flex; align-items: center;
+            justify-content: center; cursor: pointer; transition: 0.18s; flex-shrink: 0;
         }
-
         .btn-icon:hover { background: var(--surface-solid); border-color: var(--primary); color: var(--primary); }
         .btn-icon:active { transform: scale(0.92); }
-        .btn-icon.active-toggle {
-            background: var(--primary-bg);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
+        .btn-icon.active-toggle { background: var(--primary-bg); border-color: var(--primary); color: var(--primary); }
         .btn-icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-        /* =========================================================
-           5. DASHBOARD GRID (CENTER + RIGHT)
-           ========================================================= */
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 1fr 350px;
-            gap: 18px;
-            align-items: start;
-        }
-
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 350px; gap: 18px; align-items: start; }
         .center-col, .right-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
-        /* Navigasi Bulan & Jam Realtime */
         .month-bar {
-            padding: 14px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+            padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
         }
-
         .month-nav-group { display: flex; align-items: center; gap: 12px; }
         .month-title { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
         .month-sub { font-size: 0.72rem; color: var(--text-sub); font-family: 'Space Mono', monospace; }
 
         .live-clock-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            justify-content: center;
-            padding: 8px 14px;
-            border-radius: 14px;
-            border: 1px solid var(--border-line);
-            background: var(--surface-sub);
-            color: var(--text);
-            cursor: pointer;
-            transition: all 0.18s ease;
-            text-align: right;
-            line-height: 1.25;
-            white-space: nowrap;
+            display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+            padding: 8px 14px; border-radius: 14px; border: 1px solid var(--border-line);
+            background: var(--surface-sub); color: var(--text); cursor: pointer;
+            transition: all 0.18s ease; text-align: right; line-height: 1.25; white-space: nowrap;
         }
-        .live-clock-btn:hover {
-            background: var(--surface-solid);
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.14);
-        }
-        .live-clock-btn:active { transform: scale(0.96); }
-        .live-clock-time {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: 0.03em;
-        }
-        .live-clock-date {
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: var(--text-sub);
-            margin-top: 2px;
-        }
+        .live-clock-btn:hover { background: var(--surface-solid); border-color: var(--primary); }
+        .live-clock-time { font-family: 'Space Mono', monospace; font-size: 0.96rem; font-weight: 700; color: var(--primary); }
+        .live-clock-date { font-size: 0.7rem; font-weight: 600; color: var(--text-sub); margin-top: 2px; }
 
         #monthSelect, #yearSelect { display: none; }
 
-        /* 4 Kartu Statistik (di dalam modal Rincian Kehadiran) */
-        .stats-grid-modal {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-
+        .stats-grid-modal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
         .stat-card {
-            padding: 14px;
-            border-radius: 16px;
-            background: var(--surface-sub);
-            border: 1px solid var(--border-line);
-            cursor: pointer;
-            transition: transform 0.18s ease, border-color 0.18s ease;
+            padding: 14px; border-radius: 16px; background: var(--surface-sub);
+            border: 1px solid var(--border-line); cursor: pointer; transition: transform 0.18s ease;
         }
         .stat-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-        .stat-card:active { transform: scale(0.97); }
-
-        .stat-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4px;
-            margin-bottom: 10px;
-        }
+        .stat-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 10px; }
         .stat-label { font-size: 0.74rem; font-weight: 700; color: var(--text-sub); }
         .stat-badge { padding: 2px 7px; border-radius: 99px; font-size: 0.62rem; font-weight: 700; }
-
         .stat-card.hadir .stat-badge  { background: var(--hadir-bg); color: var(--hadir); }
         .stat-card.libur .stat-badge  { background: var(--libur-bg); color: var(--libur); }
         .stat-card.lembur .stat-badge { background: var(--primary-bg); color: var(--primary); }
         .stat-card.sakit .stat-badge  { background: var(--sakit-bg); color: var(--sakit); }
+        .stat-num { font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--text); }
+        .stat-unit { font-size: 0.72rem; font-weight: 600; color: var(--text-dim); margin-left: 3px; font-family: 'Plus Jakarta Sans', sans-serif; }
 
-        .stat-num {
-            font-family: 'Space Mono', monospace;
-            font-size: 1.5rem;
-            font-weight: 700;
-            line-height: 1.1;
-            color: var(--text);
-        }
-        .stat-unit {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text-dim);
-            margin-left: 3px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        /* Kalender Interaktif */
         .calendar-card { padding: 18px; touch-action: pan-y; }
-
-        .day-headers {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 7px;
-            margin-bottom: 8px;
-        }
-        .day-header {
-            text-align: center;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--text-sub);
-            padding: 4px 0;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
+        .day-headers { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-bottom: 8px; }
+        .day-header { text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--text-sub); padding: 4px 0; text-transform: uppercase; letter-spacing: 0.04em; }
         .day-header.weekend { color: var(--libur); }
-
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 7px;
-        }
-
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
         .date-empty { min-height: 76px; }
-
         .date-box {
-            min-height: 76px;
-            padding: 8px;
-            border-radius: 14px;
-            border: 1.5px solid var(--border-line);
-            background: var(--surface-sub);
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.16s ease;
-            user-select: none;
+            min-height: 76px; padding: 8px; border-radius: 14px; border: 1.5px solid var(--border-line);
+            background: var(--surface-sub); cursor: pointer; display: flex; flex-direction: column;
+            justify-content: space-between; transition: all 0.16s ease; user-select: none;
         }
         .date-box:hover { border-color: var(--primary); transform: translateY(-1px); }
-        .date-box:active { transform: scale(0.94); }
-        .date-box.selected {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-bg);
-        }
-
+        .date-box.selected { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-bg); }
         .date-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
         .date-num { font-size: 0.85rem; font-weight: 800; color: var(--text); }
-        .date-ot {
-            font-size: 0.6rem;
-            font-weight: 700;
-            color: var(--primary);
-            background: var(--primary-bg);
-            padding: 1px 5px;
-            border-radius: 6px;
-        }
+        .date-ot { font-size: 0.6rem; font-weight: 700; color: var(--primary); background: var(--primary-bg); padding: 1px 5px; border-radius: 6px; }
         .date-status-tag { font-size: 0.68rem; font-weight: 700; display: inline-block; }
-        .date-time {
-            font-size: 0.6rem;
-            font-family: 'Space Mono', monospace;
-            color: var(--text-sub);
-            margin-top: 2px;
-            white-space: nowrap;
-        }
-        .date-note-dot {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--text-dim);
-            display: inline-block;
-            margin-left: 4px;
-            vertical-align: middle;
-        }
-
+        .date-time { font-size: 0.6rem; font-family: 'Space Mono', monospace; color: var(--text-sub); margin-top: 2px; white-space: nowrap; }
+        .date-note-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-dim); display: inline-block; margin-left: 4px; vertical-align: middle; }
         .date-box.status-Hadir { background: var(--hadir-bg); border-color: var(--hadir-bd); }
         .date-box.status-Hadir .date-status-tag { color: var(--hadir); }
         .date-box.status-Libur { background: var(--libur-bg); border-color: var(--libur-bd); }
@@ -566,351 +310,94 @@
         .date-box.status-Izin  { background: var(--izin-bg);  border-color: var(--izin-bd); }
         .date-box.status-Izin  .date-status-tag { color: var(--izin); }
 
-        /* =========================================================
-           6. PANEL KANAN: ESTIMASI GAJI & FORM PRESENSI
-           ========================================================= */
         .panel-card { padding: 20px; }
-
-        .panel-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
+        .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
         .panel-title { font-size: 0.95rem; font-weight: 800; }
         .panel-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-dim); font-family: 'Space Mono', monospace; }
-
-        .salary-total-big {
-            font-family: 'Space Mono', monospace;
-            font-size: 1.75rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--text);
-            margin-bottom: 12px;
-        }
-
-        .salary-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 6px 0;
-            font-size: 0.8rem;
-            gap: 8px;
-        }
+        .salary-total-big { font-family: 'Space Mono', monospace; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 12px; }
+        .salary-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; font-size: 0.8rem; gap: 8px; }
         .salary-row-label { color: var(--text-sub); font-weight: 600; }
         .salary-row-value { font-family: 'Space Mono', monospace; font-weight: 700; color: var(--text); text-align: right; }
         .salary-divider { height: 1px; background: var(--border-line); margin: 10px 0; }
         .salary-rate { font-size: 0.7rem; color: var(--text-dim); font-family: 'Space Mono', monospace; margin-bottom: 14px; }
 
         .export-actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
-
         .btn-excel, .btn-print {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 12px 10px;
-            border-radius: 13px;
-            font-family: inherit;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.18s;
+            display: flex; align-items: center; justify-content: center; gap: 7px; padding: 12px 10px;
+            border-radius: 13px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.18s;
         }
-        .btn-excel {
-            border: none;
-            background: var(--hadir);
-            color: #ffffff;
-            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
-        }
-        .btn-print {
-            border: 1.5px solid var(--border-line);
-            background: var(--surface-sub);
-            color: var(--text);
-        }
+        .btn-excel { border: none; background: var(--hadir); color: #ffffff; box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25); }
+        .btn-print { border: 1.5px solid var(--border-line); background: var(--surface-sub); color: var(--text); }
         .btn-print:hover { border-color: var(--primary); color: var(--primary); }
-        .btn-excel:hover { filter: brightness(1.06); }
         .btn-excel svg, .btn-print svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
 
-        /* Form Input/Edit Presensi */
-        .editor-close-btn { display: none; }
-        .sheet-handle { display: none; }
-
-        .form-date-label {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        /* Quick Mark */
-        .quick-mark-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            margin-bottom: 12px;
-        }
+        .editor-close-btn, .sheet-handle { display: none; }
+        .form-date-label { font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+        .quick-mark-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
         .btn-quick {
-            padding: 7px 8px;
-            border-radius: 10px;
-            border: 1px dashed var(--border-line);
-            background: var(--surface-sub);
-            color: var(--text-sub);
-            font-family: inherit;
-            font-size: 0.68rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.16s;
+            padding: 7px 8px; border-radius: 10px; border: 1px dashed var(--border-line);
+            background: var(--surface-sub); color: var(--text-sub); font-family: inherit;
+            font-size: 0.68rem; font-weight: 700; cursor: pointer; transition: 0.16s;
         }
         .btn-quick:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
 
         .field-group { margin-bottom: 12px; }
-        .field-label {
-            display: block;
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-dim);
-            margin-bottom: 6px;
-        }
-
+        .field-label { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 6px; }
         .status-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-        .status-pill {
-            padding: 9px 4px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border-line);
-            background: var(--surface-sub);
-            color: var(--text-sub);
-            font-size: 0.74rem;
-            font-weight: 700;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.15s;
-        }
+        .status-pill { padding: 9px 4px; border-radius: 10px; border: 1.5px solid var(--border-line); background: var(--surface-sub); color: var(--text-sub); font-size: 0.74rem; font-weight: 700; text-align: center; cursor: pointer; }
         .status-pill.active-Hadir { background: var(--hadir-bg); border-color: var(--hadir); color: var(--hadir); }
         .status-pill.active-Libur { background: var(--libur-bg); border-color: var(--libur); color: var(--libur); }
         .status-pill.active-Sakit { background: var(--sakit-bg); border-color: var(--sakit); color: var(--sakit); }
         .status-pill.active-Izin  { background: var(--izin-bg);  border-color: var(--izin);  color: var(--izin); }
 
         .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
         .time-input, .notes-input, .text-input {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 11px;
-            border: 1.5px solid var(--border-line);
-            background: var(--surface-sub);
-            color: var(--text);
-            font-family: 'Space Mono', monospace;
-            font-size: 0.82rem;
-            outline: none;
-            transition: 0.18s;
+            width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border-line);
+            background: var(--surface-sub); color: var(--text); font-family: 'Space Mono', monospace; font-size: 0.82rem; outline: none;
         }
         .notes-input, .text-input { font-family: inherit; resize: vertical; }
-        .time-input:focus, .notes-input:focus, .text-input:focus {
-            border-color: var(--primary);
-            background: var(--surface-solid);
-        }
+        .time-input:focus, .notes-input:focus, .text-input:focus { border-color: var(--primary); background: var(--surface-solid); }
 
-        .loc-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 10px;
-            border-radius: 11px;
-            border: 1.5px solid var(--border-line);
-            background: var(--surface-sub);
-        }
-        .btn-loc {
-            padding: 7px 11px;
-            border-radius: 8px;
-            border: none;
-            background: var(--primary-bg);
-            color: var(--primary);
-            font-family: inherit;
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        .loc-box { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 11px; border: 1.5px solid var(--border-line); background: var(--surface-sub); }
+        .btn-loc { padding: 7px 11px; border-radius: 8px; border: none; background: var(--primary-bg); color: var(--primary); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
         .loc-text { font-size: 0.72rem; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .loc-text a { color: var(--izin); text-decoration: none; font-weight: 700; }
 
         .lembur-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-        .lembur-pill {
-            padding: 8px 2px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border-line);
-            background: var(--surface-sub);
-            color: var(--text-sub);
-            font-size: 0.66rem;
-            font-weight: 700;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.15s;
-        }
-        .lembur-pill.active-lembur {
-            background: var(--primary-grad);
-            border-color: transparent;
-            color: #ffffff;
-        }
+        .lembur-pill { padding: 8px 2px; border-radius: 10px; border: 1.5px solid var(--border-line); background: var(--surface-sub); color: var(--text-sub); font-size: 0.66rem; font-weight: 700; text-align: center; cursor: pointer; }
+        .lembur-pill.active-lembur { background: var(--primary-grad); border-color: transparent; color: #ffffff; }
         .lembur-info { margin-top: 6px; font-size: 0.72rem; font-family: 'Space Mono', monospace; color: var(--text-sub); }
 
         .form-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 14px; }
-        .btn-save {
-            padding: 12px;
-            border-radius: 12px;
-            border: none;
-            background: var(--primary-grad);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.28);
-            transition: 0.18s;
-        }
-        .btn-save:hover { filter: brightness(1.06); }
-        .btn-reset {
-            padding: 12px;
-            border-radius: 12px;
-            border: 1.5px solid var(--border-line);
-            background: var(--surface-sub);
-            color: var(--libur);
-            font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
+        .btn-save { padding: 12px; border-radius: 12px; border: none; background: var(--primary-grad); color: #ffffff; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.28); }
+        .btn-reset { padding: 12px; border-radius: 12px; border: 1.5px solid var(--border-line); background: var(--surface-sub); color: var(--libur); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
 
-        /* =========================================================
-           7. MODALS, ACCENT SWITCHER, FILTER RIWAYAT & TOAST
-           ========================================================= */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.50);
-            backdrop-filter: blur(8px);
-            z-index: 1200;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.50); backdrop-filter: blur(8px); z-index: 1200; align-items: center; justify-content: center; padding: 16px; }
         .modal-overlay.active { display: flex; }
-
-        .modal-card {
-            width: 100%;
-            max-width: 480px;
-            max-height: 86vh;
-            overflow-y: auto;
-            padding: 22px;
-            background: var(--surface-solid);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            box-shadow: var(--shadow);
-        }
-
-        .modal-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-line);
-        }
+        .modal-card { width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto; padding: 22px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); }
+        .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-line); }
         .modal-title { font-size: 1.05rem; font-weight: 800; }
 
-        /* Swatches Warna Aksen */
         .accent-swatches { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        .swatch-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            cursor: pointer;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
-        }
-        .swatch-btn:hover { transform: scale(1.1); }
-        .swatch-btn.active {
-            border-color: var(--text);
-            box-shadow: 0 0 0 3px var(--surface-solid), 0 0 0 5px var(--primary);
-        }
+        .swatch-btn { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+        .swatch-btn.active { border-color: var(--text); box-shadow: 0 0 0 3px var(--surface-solid), 0 0 0 5px var(--primary); }
 
-        .toggle-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 12px;
-            border-radius: 12px;
-            background: var(--surface-sub);
-            border: 1px solid var(--border-line);
-            margin-top: 10px;
-        }
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 12px; background: var(--surface-sub); border: 1px solid var(--border-line); margin-top: 10px; }
         .toggle-row span { font-size: 0.8rem; font-weight: 700; color: var(--text); }
-
-        .switch {
-            position: relative;
-            width: 44px;
-            height: 24px;
-            display: inline-block;
-        }
+        .switch { position: relative; width: 44px; height: 24px; display: inline-block; }
         .switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            inset: 0;
-            background: var(--border-line);
-            border-radius: 99px;
-            transition: 0.2s;
-        }
-        .slider::before {
-            content: "";
-            position: absolute;
-            height: 18px;
-            width: 18px;
-            left: 3px;
-            bottom: 3px;
-            background: #ffffff;
-            border-radius: 50%;
-            transition: 0.2s;
-        }
+        .slider { position: absolute; cursor: pointer; inset: 0; background: var(--border-line); border-radius: 99px; transition: 0.2s; }
+        .slider::before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #ffffff; border-radius: 50%; transition: 0.2s; }
         .switch input:checked + .slider { background: var(--primary-grad); }
         .switch input:checked + .slider::before { transform: translateX(20px); }
 
-        /* Filter & Pencarian Riwayat */
         .filter-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
         .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-        .filter-chip {
-            padding: 5px 11px;
-            border-radius: 99px;
-            border: 1px solid var(--border-line);
-            background: var(--surface-sub);
-            color: var(--text-sub);
-            font-family: inherit;
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .filter-chip.active {
-            background: var(--primary-grad);
-            border-color: transparent;
-            color: #ffffff;
-        }
+        .filter-chip { padding: 5px 11px; border-radius: 99px; border: 1px solid var(--border-line); background: var(--surface-sub); color: var(--text-sub); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+        .filter-chip.active { background: var(--primary-grad); border-color: transparent; color: #ffffff; }
 
         .history-list { display: flex; flex-direction: column; gap: 8px; }
-        .history-item {
-            padding: 11px 13px;
-            border-radius: 13px;
-            background: var(--surface-sub);
-            border: 1px solid var(--border-line);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 0.8rem;
-        }
+        .history-item { padding: 11px 13px; border-radius: 13px; background: var(--surface-sub); border: 1px solid var(--border-line); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.8rem; }
         .history-item strong { display: block; font-size: 0.84rem; margin-bottom: 2px; }
         .history-item span { color: var(--text-sub); font-size: 0.72rem; display: block; }
         .history-badge { padding: 3px 9px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
@@ -920,113 +407,29 @@
         .history-badge.Izin  { background: var(--izin-bg);  color: var(--izin); }
 
         .backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-        .btn-outline {
-            padding: 11px;
-            border-radius: 11px;
-            border: 1.5px solid var(--border-line);
-            background: var(--surface-sub);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-        }
+        .btn-outline { padding: 11px; border-radius: 11px; border: 1.5px solid var(--border-line); background: var(--surface-sub); color: var(--text); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: center; }
         .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
 
-        /* Google Auth Card */
-        .google-auth-box {
-            padding: 14px;
-            border-radius: 14px;
-            background: var(--surface-sub);
-            border: 1px solid var(--border-line);
-            margin-bottom: 16px;
-        }
-        .google-user-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-        .google-avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            object-fit: cover;
-            background: var(--primary-grad);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 0.9rem;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
+        .google-auth-box { padding: 14px; border-radius: 14px; background: var(--surface-sub); border: 1px solid var(--border-line); margin-bottom: 16px; }
+        .google-user-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .google-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: var(--primary-grad); color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; overflow: hidden; }
         .google-user-meta { min-width: 0; flex: 1; }
         .google-user-name { font-size: 0.88rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .google-user-email { font-size: 0.74rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .btn-google {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 11px 14px;
-            border-radius: 12px;
-            border: 1.5px solid var(--border-line);
-            background: var(--surface-solid);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.84rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.18s;
-        }
-        .btn-google:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.14); }
-        .btn-google:active { transform: scale(0.98); }
-        .btn-logout {
-            width: 100%;
-            padding: 10px 14px;
-            border-radius: 12px;
-            border: 1.5px solid var(--libur-bd);
-            background: var(--libur-bg);
-            color: var(--libur);
-            font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.18s;
-        }
-        .btn-logout:hover { filter: brightness(0.97); }
+        .btn-google { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--border-line); background: var(--surface-solid); color: var(--text); font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+        .btn-google:hover { border-color: var(--primary); }
+        .btn-logout { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--libur-bd); background: var(--libur-bg); color: var(--libur); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
 
-        /* Toast Notification */
         .toast {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-100px);
-            z-index: 2000;
-            padding: 12px 20px;
-            border-radius: 99px;
-            background: var(--text);
-            color: var(--surface-solid);
-            font-size: 0.82rem;
-            font-weight: 700;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-            opacity: 0;
-            transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.25s ease;
-            pointer-events: none;
-            max-width: 90vw;
-            text-align: center;
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); z-index: 2000;
+            padding: 12px 20px; border-radius: 99px; background: var(--text); color: var(--surface-solid);
+            font-size: 0.82rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            opacity: 0; transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.25s ease;
+            pointer-events: none; max-width: 90vw; text-align: center;
         }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-        /* =========================================================
-           8. RESPONSIVE ANDROID / MOBILE & BOTTOM SHEET
-           ========================================================= */
-        .mobile-nav { display: none; }
-        .editor-backdrop { display: none; }
+        .mobile-nav, .editor-backdrop { display: none; }
 
         @media (max-width: 1120px) {
             body { padding: 12px 12px 86px; }
@@ -1034,77 +437,27 @@
             .sidebar { display: none; }
             .dashboard-grid { grid-template-columns: 1fr; }
 
-            .editor-backdrop {
-                position: fixed;
-                inset: 0;
-                background: rgba(15, 23, 42, 0.50);
-                backdrop-filter: blur(6px);
-                z-index: 1090;
-            }
+            .editor-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.50); backdrop-filter: blur(6px); z-index: 1090; }
             .editor-backdrop.active { display: block; }
 
             #editorPanel {
-                display: none;
-                position: fixed;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                z-index: 1100;
-                max-height: 90vh;
-                overflow-y: auto;
-                border-radius: 26px 26px 0 0;
-                background: var(--surface-solid);
-                padding: 12px 18px 28px;
-                box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
-                animation: sheetUp 0.25s ease-out;
+                display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100;
+                max-height: 90vh; overflow-y: auto; border-radius: 26px 26px 0 0;
+                background: var(--surface-solid); padding: 12px 18px 28px;
+                box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25); animation: sheetUp 0.25s ease-out;
             }
             #editorPanel.sheet-open { display: block; }
             .editor-close-btn { display: flex; }
-            .sheet-handle {
-                display: block;
-                width: 42px;
-                height: 4px;
-                border-radius: 99px;
-                background: var(--border-line);
-                margin: 0 auto 12px;
-            }
-
-            @keyframes sheetUp {
-                from { transform: translateY(100%); }
-                to   { transform: translateY(0); }
-            }
+            .sheet-handle { display: block; width: 42px; height: 4px; border-radius: 99px; background: var(--border-line); margin: 0 auto 12px; }
+            @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
             .mobile-nav {
-                position: fixed;
-                left: 10px;
-                right: 10px;
-                bottom: 10px;
-                z-index: 1050;
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 4px;
-                padding: 8px 6px;
-                border-radius: 20px;
-                background: var(--surface-solid);
-                border: 1px solid var(--border-line);
+                position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 1050;
+                display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px 6px;
+                border-radius: 20px; background: var(--surface-solid); border: 1px solid var(--border-line);
                 box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
             }
-
-            .m-nav-btn {
-                border: none;
-                background: transparent;
-                color: var(--text-sub);
-                font-family: inherit;
-                font-size: 0.62rem;
-                font-weight: 700;
-                padding: 6px 2px;
-                border-radius: 12px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 4px;
-                cursor: pointer;
-            }
+            .m-nav-btn { border: none; background: transparent; color: var(--text-sub); font-family: inherit; font-size: 0.62rem; font-weight: 700; padding: 6px 2px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
             .m-nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
             .m-nav-btn.active { background: var(--primary-bg); color: var(--primary); }
         }
@@ -1122,30 +475,12 @@
             .live-clock-btn { width: 100%; align-items: center; text-align: center; }
         }
 
-        /* =========================================================
-           9. CETAK / PDF SLIP GAJI (@media print)
-           ========================================================= */
         #printSlip { display: none; }
         @media print {
             body { background: #ffffff !important; padding: 0 !important; color: #000000 !important; }
             .app-shell, .mobile-nav, .toast, .modal-overlay, .editor-backdrop { display: none !important; }
-            #printSlip {
-                display: block !important;
-                max-width: 720px;
-                margin: 24px auto;
-                padding: 28px;
-                border: 1.5px solid #cbd5e1;
-                border-radius: 12px;
-                font-family: 'Plus Jakarta Sans', sans-serif;
-            }
-            .ps-head {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                border-bottom: 2px solid #0f172a;
-                padding-bottom: 14px;
-                margin-bottom: 18px;
-            }
+            #printSlip { display: block !important; max-width: 720px; margin: 24px auto; padding: 28px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-family: 'Plus Jakarta Sans', sans-serif; }
+            .ps-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 14px; margin-bottom: 18px; }
             .ps-title { font-size: 1.4rem; font-weight: 800; }
             .ps-sub { font-size: 0.82rem; color: #475569; }
             .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; font-size: 0.86rem; }
@@ -1159,16 +494,10 @@
 </head>
 <body data-accent="indigo">
 
-<!-- Toast Notification -->
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-<!-- Backdrop Bottom Sheet Mobile -->
 <div id="editorBackdrop" class="editor-backdrop" onclick="closeEditorSheet()"></div>
 
 <div class="app-shell">
-    <!-- =====================================================
-         SIDEBAR DESKTOP
-         ===================================================== -->
     <aside class="sidebar glass">
         <div class="brand">
             <div class="brand-icon">
@@ -1216,24 +545,20 @@
             <div class="avatar" id="sidebarAvatar">AM</div>
             <div class="profile-info">
                 <div class="profile-name" id="sidebarName">Adrian Maulana</div>
-                <div class="profile-role" id="sidebarRole">Karyawan</div>
+                <div class="profile-role" id="sidebarRole">Wajib Login Google</div>
             </div>
         </div>
     </aside>
 
-    <!-- =====================================================
-         MAIN AREA
-         ===================================================== -->
     <main class="main-area" id="top">
-        <!-- Header Atas (Tanpa tombol Akun & Profil) -->
         <header class="topbar glass">
             <div>
                 <div class="topbar-eyebrow">Daftar / Kehadiran Kerja</div>
                 <div class="topbar-title">Absensi Kerja <em>Pro</em></div>
             </div>
             <div class="topbar-right">
-                <div class="sync-pill" id="syncStatus" onclick="toggleSyncMode()" title="Klik untuk ganti status mode">
-                    <span class="dot"></span><span id="syncText">Tersimpan Lokal</span>
+                <div class="sync-pill offline" id="syncStatus" onclick="openAccountModal()" title="Status sinkronisasi Google Cloud">
+                    <span class="dot"></span><span id="syncText">Wajib Login Google</span>
                 </div>
                 <button class="btn-icon" id="btnNeonTop" onclick="toggleNeonGlow()" title="Toggle Neon Glow Border">
                     <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -1253,11 +578,8 @@
         <select id="monthSelect" aria-hidden="true"></select>
         <select id="yearSelect" aria-hidden="true"></select>
 
-        <!-- Grid Utama -->
         <div class="dashboard-grid">
-            <!-- KOLOM TENGAH -->
             <div class="center-col">
-                <!-- Navigasi Bulan & Jam Realtime -->
                 <div class="month-bar glass">
                     <div class="month-nav-group">
                         <button class="btn-icon" onclick="triggerMonthChange(-1)" title="Bulan Sebelumnya">
@@ -1277,7 +599,6 @@
                     </button>
                 </div>
 
-                <!-- Kalender Interaktif (Swipe Kiri/Kanan) -->
                 <section class="calendar-card glass" id="calendarSection">
                     <div class="day-headers">
                         <div class="day-header weekend">Min</div>
@@ -1292,9 +613,7 @@
                 </section>
             </div>
 
-            <!-- KOLOM KANAN -->
             <div class="right-col">
-                <!-- Panel Estimasi Gaji -->
                 <section class="panel-card glass">
                     <div class="panel-head">
                         <span class="panel-title">Estimasi Gaji</span>
@@ -1325,7 +644,6 @@
                     </div>
                 </section>
 
-                <!-- Form Input / Edit Presensi -->
                 <section class="panel-card glass" id="editorPanel">
                     <div class="sheet-handle"></div>
                     <div class="panel-head">
@@ -1336,7 +654,6 @@
                     </div>
                     <div class="form-date-label" id="modalDate">Pilih tanggal di kalender</div>
 
-                    <!-- Aksi Cepat (Quick Mark) -->
                     <div class="quick-mark-row">
                         <button type="button" class="btn-quick" onclick="quickMarkHadir()">Cepat: Hadir 08:00-17:00</button>
                         <button type="button" class="btn-quick" onclick="quickMarkLibur()">Cepat: Tandai Libur</button>
@@ -1411,9 +728,6 @@
     </main>
 </div>
 
-<!-- =========================================================
-     AREA CETAK SLIP GAJI (@media print)
-     ========================================================= -->
 <div id="printSlip">
     <div class="ps-head">
         <div>
@@ -1437,26 +751,14 @@
             <tr><th>Deskripsi Pendapatan</th><th style="width:180px;text-align:right;">Nominal (Rp)</th></tr>
         </thead>
         <tbody>
-            <tr>
-                <td id="psPokokDesc">Gaji Pokok</td>
-                <td style="text-align:right;" id="psPokokVal">0</td>
-            </tr>
-            <tr>
-                <td id="psLemburDesc">Uang Lemburan</td>
-                <td style="text-align:right;" id="psLemburVal">0</td>
-            </tr>
-            <tr class="ps-total">
-                <td>TOTAL ESTIMASI DITERIMA</td>
-                <td style="text-align:right;" id="psTotalVal">0</td>
-            </tr>
+            <tr><td id="psPokokDesc">Gaji Pokok</td><td style="text-align:right;" id="psPokokVal">0</td></tr>
+            <tr><td id="psLemburDesc">Uang Lemburan</td><td style="text-align:right;" id="psLemburVal">0</td></tr>
+            <tr class="ps-total"><td>TOTAL ESTIMASI DITERIMA</td><td style="text-align:right;" id="psTotalVal">0</td></tr>
         </tbody>
     </table>
     <div class="ps-foot" id="psFooter">Dicetak pada -</div>
 </div>
 
-<!-- =========================================================
-     BOTTOM NAVIGATION BAR (4 TAB: BERANDA, RINCIAN, RIWAYAT, AKUN)
-     ========================================================= -->
 <nav class="mobile-nav">
     <button class="m-nav-btn active" onclick="scrollToSection('top', this)">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -1476,9 +778,6 @@
     </button>
 </nav>
 
-<!-- =========================================================
-     MODAL 1: RINCIAN KEHADIRAN (TERPADU DENGAN LEMBURAN)
-     ========================================================= -->
 <div class="modal-overlay" id="hadirModal" onclick="if(event.target===this) closeModal('hadirModal')">
     <div class="modal-card">
         <div class="modal-head">
@@ -1488,34 +787,21 @@
             </button>
         </div>
 
-        <!-- Grid 2x2: 4 Kartu Ringkasan Statistik -->
         <div class="stats-grid-modal">
             <div class="stat-card hadir">
-                <div class="stat-head">
-                    <span class="stat-label">Hadir</span>
-                    <span class="stat-badge">Periode</span>
-                </div>
+                <div class="stat-head"><span class="stat-label">Hadir</span><span class="stat-badge">Periode</span></div>
                 <div class="stat-num"><span id="totalHadir">0</span><span class="stat-unit">Hari</span></div>
             </div>
             <div class="stat-card libur">
-                <div class="stat-head">
-                    <span class="stat-label">Libur</span>
-                    <span class="stat-badge">Off</span>
-                </div>
+                <div class="stat-head"><span class="stat-label">Libur</span><span class="stat-badge">Off</span></div>
                 <div class="stat-num"><span id="totalLibur">0</span><span class="stat-unit">Hari</span></div>
             </div>
             <div class="stat-card lembur" onclick="scrollToLemburSection()">
-                <div class="stat-head">
-                    <span class="stat-label">Lemburan</span>
-                    <span class="stat-badge">Bulan Ini</span>
-                </div>
+                <div class="stat-head"><span class="stat-label">Lemburan</span><span class="stat-badge">Bulan Ini</span></div>
                 <div class="stat-num"><span id="totalJamLembur">0</span><span class="stat-unit">Jam</span></div>
             </div>
             <div class="stat-card sakit">
-                <div class="stat-head">
-                    <span class="stat-label">Sakit & Izin</span>
-                    <span class="stat-badge">Periode</span>
-                </div>
+                <div class="stat-head"><span class="stat-label">Sakit & Izin</span><span class="stat-badge">Periode</span></div>
                 <div class="stat-num"><span id="totalSakitIzin">0</span><span class="stat-unit">Hari</span></div>
             </div>
         </div>
@@ -1530,7 +816,6 @@
             <span class="salary-row-value" style="color:var(--hadir);"><span id="detHadirGaji">0</span> Hari</span>
         </div>
 
-        <!-- Bagian Rincian Lemburan -->
         <div class="salary-divider" style="margin:18px 0 14px;"></div>
         <div id="lemburDetailSection">
             <div class="panel-head" style="margin-bottom:8px;">
@@ -1549,9 +834,6 @@
     </div>
 </div>
 
-<!-- =========================================================
-     MODAL 2: RIWAYAT & GPS (DENGAN SEARCH & FILTER)
-     ========================================================= -->
 <div class="modal-overlay" id="historyModal" onclick="if(event.target===this) closeModal('historyModal')">
     <div class="modal-card">
         <div class="modal-head">
@@ -1574,9 +856,6 @@
     </div>
 </div>
 
-<!-- =========================================================
-     MODAL 3: GAYA & TAMPILAN
-     ========================================================= -->
 <div class="modal-overlay" id="styleModal" onclick="if(event.target===this) closeModal('styleModal')">
     <div class="modal-card">
         <div class="modal-head">
@@ -1613,9 +892,6 @@
     </div>
 </div>
 
-<!-- =========================================================
-     MODAL 4: AKUN & PROFIL (GOOGLE SIGN-IN + BACKUP)
-     ========================================================= -->
 <div class="modal-overlay" id="accountModal" onclick="if(event.target===this) closeModal('accountModal')">
     <div class="modal-card">
         <div class="modal-head">
@@ -1625,11 +901,10 @@
             </button>
         </div>
 
-        <!-- Google Login & Cloud Sync -->
         <div class="google-auth-box" id="googleAuthBox">
             <div id="googleSignedOutView">
                 <div style="font-size:0.78rem;color:var(--text-sub);margin-bottom:10px;line-height:1.4;">
-                    Masuk dengan akun Google untuk menyinkronkan data presensi dan profil Anda ke cloud secara otomatis.
+                    Data presensi tidak disimpan di perangkat. Masuk dengan Google untuk memuat dan menyimpan otomatis ke akun Anda.
                 </div>
                 <button type="button" class="btn-google" onclick="loginWithGoogle()">
                     <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
@@ -1661,7 +936,7 @@
             <span class="field-label">Posisi / Jabatan</span>
             <input type="text" id="inputEmpRole" class="text-input" placeholder="Masukkan posisi">
         </div>
-        <button class="btn-save" style="width:100%;" onclick="saveProfile()">Simpan Profil</button>
+        <button class="btn-save" style="width:100%;" onclick="saveProfile()">Simpan Profil ke Google</button>
 
         <div class="salary-divider" style="margin:18px 0 12px;"></div>
         <span class="field-label">Cadangkan & Pulihkan Data (JSON)</span>
@@ -1676,57 +951,15 @@
 </div>
 
 <script>
-    // =========================================================
-    // 1. KONFIGURASI TARIF & DATA CONTOH REALISTIS (NOV & DES 2026)
-    // =========================================================
     const DAILY_RATE      = 272900;
     const LEMBUR_RATES    = { 0: 0, 1: 49689, 2: 82815, 3: 149067, 4: 182193 };
     const LEMBUR_DURATION = { 0: 0, 1: 1.5,   2: 2.5,   3: 4.5,    4: 5.5 };
     const monthsName      = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
     const monthsShort     = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agt","Sep","Okt","Nov","Des"];
     const daysName        = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-
     const DEFAULT_PROFILE = { name: "Adrian Maulana", role: "Karyawan" };
 
-    function createSampleData() {
-        return {
-            // Data November 2026 (periode gaji 16 Nov - 15 Des & lemburan Nov dibayar di Des)
-            "2026-10-16": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 1, lemburBayaran: 49689, keterangan: "Monitoring server rutin", lat: -6.3569, lng: 106.2500 },
-            "2026-10-17": { status: "Hadir", masuk: "08:05", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: -6.3569, lng: 106.2500 },
-            "2026-10-18": { status: "Hadir", masuk: "07:55", keluar: "19:00", lembur: 2, lemburBayaran: 82815, keterangan: "Penyelesaian laporan bulanan", lat: -6.3569, lng: 106.2500 },
-            "2026-10-19": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-10-20": { status: "Hadir", masuk: "08:02", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-10-21": { status: "Libur", masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Akhir pekan", lat: null, lng: null },
-            "2026-10-23": { status: "Hadir", masuk: "08:00", keluar: "20:00", lembur: 3, lemburBayaran: 149067, keterangan: "Audit inventaris", lat: -6.3569, lng: 106.2500 },
-            "2026-10-24": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-10-25": { status: "Hadir", masuk: "08:10", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-10-26": { status: "Hadir", masuk: "07:58", keluar: "18:30", lembur: 1, lemburBayaran: 49689, keterangan: "Koordinasi tim", lat: -6.3569, lng: 106.2500 },
-            "2026-10-27": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-10-30": { status: "Hadir", masuk: "08:00", keluar: "19:00", lembur: 2, lemburBayaran: 82815, keterangan: "Tutup buku akhir bulan", lat: -6.3569, lng: 106.2500 },
-
-            // Data Desember 2026 (bulan aktif)
-            "2026-11-1":  { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "Briefing awal bulan", lat: -6.3569, lng: 106.2500 },
-            "2026-11-2":  { status: "Hadir", masuk: "07:56", keluar: "19:00", lembur: 2, lemburBayaran: 82815, keterangan: "Update sistem internal", lat: -6.3569, lng: 106.2500 },
-            "2026-11-3":  { status: "Hadir", masuk: "08:04", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-11-4":  { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-11-5":  { status: "Libur", masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Libur akhir pekan", lat: null, lng: null },
-            "2026-11-7":  { status: "Hadir", masuk: "08:00", keluar: "18:30", lembur: 1, lemburBayaran: 49689, keterangan: "Backup data mingguan", lat: -6.3569, lng: 106.2500 },
-            "2026-11-8":  { status: "Hadir", masuk: "08:02", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-11-9":  { status: "Sakit", masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Istirahat demam ringan", lat: null, lng: null },
-            "2026-11-10": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-11-11": { status: "Hadir", masuk: "07:55", keluar: "20:00", lembur: 3, lemburBayaran: 149067, keterangan: "Persiapan rilis Q4", lat: -6.3569, lng: 106.2500 },
-            "2026-11-12": { status: "Libur", masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Libur akhir pekan", lat: null, lng: null },
-            "2026-11-14": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null },
-            "2026-11-15": { status: "Izin",  masuk: "", keluar: "", lembur: 0, lemburBayaran: 0, keterangan: "Keperluan keluarga", lat: null, lng: null },
-            "2026-11-16": { status: "Hadir", masuk: "08:00", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "Mulai periode gaji baru", lat: -6.3569, lng: 106.2500 },
-            "2026-11-17": { status: "Hadir", masuk: "08:01", keluar: "18:30", lembur: 1, lemburBayaran: 49689, keterangan: "Perawatan rutin", lat: -6.3569, lng: 106.2500 },
-            "2026-11-18": { status: "Hadir", masuk: "07:58", keluar: "17:00", lembur: 0, lemburBayaran: 0, keterangan: "", lat: null, lng: null }
-        };
-    }
-
-    // =========================================================
-    // 2. STATE GLOBAL & STORAGE AMAN (localStorage)
-    // =========================================================
+    // Cloud-only state (tidak disimpan di localStorage perangkat)
     let appData = {};
     let profile = { ...DEFAULT_PROFILE };
     let activeKey = "";
@@ -1738,12 +971,13 @@
 
     function $(id) { return document.getElementById(id); }
 
-    function safeGetStorage(key) {
-        try { return localStorage.getItem(key); } catch { return null; }
+    function clearLocalAppCache() {
+        try {
+            localStorage.removeItem('absensiProData');
+            localStorage.removeItem('absensiProProfile');
+        } catch {}
     }
-    function safeSetStorage(key, val) {
-        try { localStorage.setItem(key, val); } catch { /* abaikan jika dibatasi */ }
-    }
+    clearLocalAppCache();
 
     function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, s => ({
@@ -1751,34 +985,6 @@
         }[s]));
     }
 
-    function loadStorage() {
-        try {
-            const rawData = safeGetStorage('absensiProData');
-            if (rawData) {
-                const parsed = JSON.parse(rawData);
-                appData = (parsed && typeof parsed === 'object') ? parsed : createSampleData();
-            } else {
-                appData = createSampleData();
-                safeSetStorage('absensiProData', JSON.stringify(appData));
-            }
-            const rawProf = safeGetStorage('absensiProProfile');
-            if (rawProf) {
-                const parsed = JSON.parse(rawProf);
-                profile = {
-                    name: (parsed && parsed.name) ? parsed.name : DEFAULT_PROFILE.name,
-                    role: (parsed && parsed.role) ? parsed.role : DEFAULT_PROFILE.role
-                };
-            }
-        } catch {
-            appData = createSampleData();
-            profile = { ...DEFAULT_PROFILE };
-        }
-    }
-    loadStorage();
-
-    // =========================================================
-    // 3. TOAST NOTIFICATION (PENGGANTI ALERT)
-    // =========================================================
     let toastTimer = null;
     function showToast(msg) {
         const el = $('toast');
@@ -1789,47 +995,30 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    // =========================================================
-    // 4. INISIALISASI DROPDOWN BULAN/TAHUN & JAM REALTIME
-    // =========================================================
     const monthSelect = $('monthSelect');
     const yearSelect  = $('yearSelect');
     monthsName.forEach((m, i) => monthSelect.options.add(new Option(m, i)));
     for (let y = 2024; y <= 2035; y++) yearSelect.options.add(new Option(y, y));
 
-    const savedView = (() => {
-        try { return JSON.parse(safeGetStorage('absensiProView')) || {}; }
-        catch { return {}; }
-    })();
-
     const todayObj = new Date();
-    monthSelect.value = (savedView.month !== undefined) ? savedView.month : 11;   // Default Desember 2026
-    yearSelect.value  = (savedView.year !== undefined) ? savedView.year : 2026;
+    monthSelect.value = 11; // Desember 2026
+    yearSelect.value  = 2026;
 
     function updateLiveClock() {
         const now = new Date();
         const hh = String(now.getHours()).padStart(2, '0');
         const mm = String(now.getMinutes()).padStart(2, '0');
         const ss = String(now.getSeconds()).padStart(2, '0');
-        const dayName = daysName[now.getDay()];
-        const dateNum = now.getDate();
-        const monthName = monthsName[now.getMonth()];
-        const yearNum = now.getFullYear();
-
         const timeEl = $('liveClockTime');
         const dateEl = $('liveClockDate');
         if (timeEl) timeEl.textContent = `${hh}:${mm}:${ss} WIB`;
-        if (dateEl) dateEl.textContent = `${dayName}, ${dateNum} ${monthName} ${yearNum}`;
+        if (dateEl) dateEl.textContent = `${daysName[now.getDay()]}, ${now.getDate()} ${monthsName[now.getMonth()]} ${now.getFullYear()}`;
     }
     updateLiveClock();
     setInterval(updateLiveClock, 1000);
 
-    // =========================================================
-    // 5. GAYA, TEMA, AKSEN, NEON GLOW, PROFIL, NOTIFIKASI & GPS
-    // =========================================================
     function applyTheme(isDark) {
         document.body.classList.toggle('dark-theme', Boolean(isDark));
-        safeSetStorage('absensiProTheme', isDark ? 'dark' : 'light');
         const dmToggle = $('darkModeToggle');
         if (dmToggle) dmToggle.checked = Boolean(isDark);
         const iconSun = $('iconSun');
@@ -1839,192 +1028,128 @@
                 : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
         }
     }
-
-    function toggleTheme() {
-        applyTheme(!document.body.classList.contains('dark-theme'));
-    }
+    function toggleTheme() { applyTheme(!document.body.classList.contains('dark-theme')); }
 
     function setAccent(accent) {
         const valid = ['indigo', 'emerald', 'rose', 'amber', 'cyan'];
         const chosen = valid.includes(accent) ? accent : 'indigo';
         document.body.setAttribute('data-accent', chosen);
-        safeSetStorage('absensiProAccent', chosen);
         document.querySelectorAll('.swatch-btn').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.accent === chosen);
         });
     }
+    setAccent('indigo');
 
     function toggleNeonGlow(forceState) {
         const next = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('neon-glow');
         document.body.classList.toggle('neon-glow', next);
-        safeSetStorage('absensiProNeon', next ? '1' : '0');
         const neonToggle = $('neonToggle');
         if (neonToggle) neonToggle.checked = next;
         const btnNeonTop = $('btnNeonTop');
         if (btnNeonTop) btnNeonTop.classList.toggle('active-toggle', next);
-        if (typeof forceState !== 'boolean') {
-            showToast(next ? 'Efek Neon Glow Border aktif.' : 'Efek Neon Glow Border dimatikan.');
-        }
     }
-
-    // Terapkan preferensi tersimpan
-    if (safeGetStorage('absensiProTheme') === 'dark') applyTheme(true);
-    setAccent(safeGetStorage('absensiProAccent') || 'indigo');
-    if (safeGetStorage('absensiProNeon') === '1') toggleNeonGlow(true);
 
     function renderProfile() {
         const user = window.currentUser || null;
         const name = (profile.name || DEFAULT_PROFILE.name).trim();
         const role = (profile.role || DEFAULT_PROFILE.role).trim();
         const parts = name.split(/\s+/);
-        const initials = parts.length >= 2
-            ? (parts[0][0] + parts[1][0]).toUpperCase()
-            : name.slice(0, 2).toUpperCase();
+        const initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
 
-        const sbName = $('sidebarName');
-        const sbRole = $('sidebarRole');
-        if (sbName) sbName.textContent = name;
-        if (sbRole) sbRole.textContent = user ? (user.email || role) : role;
+        $('sidebarName').textContent = name;
+        $('sidebarRole').textContent = user ? (user.email || role) : 'Wajib Login Google';
 
         const sidebarAvatar = $('sidebarAvatar');
-        if (sidebarAvatar) {
-            if (user && user.photoURL) {
-                sidebarAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" onerror="this.parentElement.textContent='${initials || 'AM'}'">`;
-            } else {
-                sidebarAvatar.textContent = initials || 'AM';
-            }
+        if (user && user.photoURL) {
+            sidebarAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" onerror="this.parentElement.textContent='${initials || 'AM'}'">`;
+        } else {
+            sidebarAvatar.textContent = initials || 'AM';
         }
 
         const gOut = $('googleSignedOutView');
         const gIn = $('googleSignedInView');
-        if (gOut && gIn) {
-            if (user) {
-                gOut.style.display = 'none';
-                gIn.style.display = 'block';
-                $('googleUserName').textContent = user.displayName || name;
-                $('googleUserEmail').textContent = user.email || '';
-                const gAvatar = $('googleUserAvatar');
-                if (gAvatar) {
-                    if (user.photoURL) {
-                        gAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.parentElement.textContent='${initials || 'AM'}'">`;
-                    } else {
-                        gAvatar.textContent = initials || 'AM';
-                    }
-                }
+        if (user) {
+            gOut.style.display = 'none';
+            gIn.style.display = 'block';
+            $('googleUserName').textContent = user.displayName || name;
+            $('googleUserEmail').textContent = user.email || '';
+            const gAvatar = $('googleUserAvatar');
+            if (user.photoURL) {
+                gAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Foto Profil" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.parentElement.textContent='${initials || 'AM'}'">`;
             } else {
-                gOut.style.display = 'block';
-                gIn.style.display = 'none';
+                gAvatar.textContent = initials || 'AM';
             }
+        } else {
+            gOut.style.display = 'block';
+            gIn.style.display = 'none';
         }
     }
     renderProfile();
 
-    function toggleSyncMode() {
-        const pill = $('syncStatus');
-        const txt = $('syncText');
-        if (!pill || !txt) return;
-        const isOffline = pill.classList.toggle('offline');
-        txt.textContent = isOffline ? 'Mode Offline' : (window.currentUser ? 'Tersinkron Cloud' : 'Tersimpan Lokal');
-        showToast(isOffline ? 'Beralih ke Mode Offline' : 'Mode Sinkronisasi Aktif');
-    }
-
     function enableNotifications() {
-        if (!("Notification" in window)) {
-            showToast("Browser ini belum mendukung notifikasi sistem.");
-            return;
-        }
-        if (Notification.permission === "granted") {
-            showToast("Pengingat absensi sudah aktif.");
-            return;
-        }
-        Notification.requestPermission().then(permission => {
-            showToast(permission === "granted" ? "Pengingat absensi berhasil diaktifkan." : "Izin notifikasi ditolak.");
-        }).catch(() => showToast("Izin notifikasi tidak tersedia."));
+        if (!("Notification" in window)) { showToast("Browser tidak mendukung notifikasi."); return; }
+        Notification.requestPermission().then(p => showToast(p === "granted" ? "Notifikasi aktif." : "Izin notifikasi ditolak.")).catch(() => {});
     }
 
     function dapatkanLokasi() {
         const stat = $('locStatus');
-        if (!stat) return;
-        if (!navigator.geolocation) {
-            stat.textContent = "GPS tidak didukung browser.";
-            showToast("Perangkat tidak mendukung GPS.");
-            return;
-        }
+        if (!navigator.geolocation) { showToast("GPS tidak didukung."); return; }
         stat.textContent = "Mencari koordinat...";
         navigator.geolocation.getCurrentPosition(
             (pos) => {
                 currentLat = pos.coords.latitude;
                 currentLng = pos.coords.longitude;
                 stat.innerHTML = `<a href="https://maps.google.com/?q=${currentLat},${currentLng}" target="_blank" rel="noopener">Maps (${currentLat.toFixed(4)}, ${currentLng.toFixed(4)})</a>`;
-                showToast("Lokasi GPS berhasil direkam.");
+                showToast("Lokasi GPS direkam.");
             },
-            () => {
-                stat.textContent = "Gagal mendapatkan lokasi.";
-                showToast("Pastikan izin GPS aktif di perangkat.");
-            },
+            () => { stat.textContent = "Gagal mendapatkan lokasi."; showToast("Pastikan izin GPS aktif."); },
             { enableHighAccuracy: true, timeout: 10000 }
         );
     }
 
-    // =========================================================
-    // 6. NAVIGASI, MODAL TERPISAH, FILTER RIWAYAT & BOTTOM SHEET
-    // =========================================================
     function scrollToSection(id, btn) {
         if (btn) {
             const parent = btn.closest('nav');
-            if (parent) {
-                parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            }
+            if (parent) parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
         }
         const el = $(id);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function openModal(id) { const el = $(id); if (el) el.classList.add('active'); }
-    function closeModal(id) { const el = $(id); if (el) el.classList.remove('active'); }
-
-    function scrollToLemburSection() {
-        const sec = $('lemburDetailSection');
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
+    function openModal(id) { $(id).classList.add('active'); }
+    function closeModal(id) { $(id).classList.remove('active'); }
+    function scrollToLemburSection() { const s = $('lemburDetailSection'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     function openHadirDetail() { openModal('hadirModal'); }
-    function openLemburDetail() {
-        openModal('hadirModal');
-        setTimeout(scrollToLemburSection, 80);
-    }
-
+    function openLemburDetail() { openModal('hadirModal'); setTimeout(scrollToLemburSection, 80); }
     function openStyleModal() {
-        const dmToggle = $('darkModeToggle');
-        const neonToggle = $('neonToggle');
-        if (dmToggle) dmToggle.checked = document.body.classList.contains('dark-theme');
-        if (neonToggle) neonToggle.checked = document.body.classList.contains('neon-glow');
+        $('darkModeToggle').checked = document.body.classList.contains('dark-theme');
+        $('neonToggle').checked = document.body.classList.contains('neon-glow');
         openModal('styleModal');
     }
-
     function openAccountModal() {
-        const nameInput = $('inputEmpName');
-        const roleInput = $('inputEmpRole');
-        if (nameInput) nameInput.value = profile.name || DEFAULT_PROFILE.name;
-        if (roleInput) roleInput.value = profile.role || DEFAULT_PROFILE.role;
+        $('inputEmpName').value = profile.name || DEFAULT_PROFILE.name;
+        $('inputEmpRole').value = profile.role || DEFAULT_PROFILE.role;
         renderProfile();
         openModal('accountModal');
     }
 
-    function saveProfile() {
-        const name = $('inputEmpName').value.trim();
-        const role = $('inputEmpRole').value.trim();
-        if (!name) {
-            showToast("Nama karyawan tidak boleh kosong.");
+    async function saveProfile() {
+        if (!window.currentUser) {
+            openAccountModal();
+            showToast("Masuk dengan Google terlebih dahulu.");
             return;
         }
+        const name = $('inputEmpName').value.trim();
+        const role = $('inputEmpRole').value.trim();
+        if (!name) { showToast("Nama karyawan tidak boleh kosong."); return; }
         profile = { name, role: role || "Karyawan" };
-        safeSetStorage('absensiProProfile', JSON.stringify(profile));
-        if (typeof window.syncCloudState === 'function') window.syncCloudState();
         renderProfile();
-        closeModal('accountModal');
-        showToast("Profil berhasil disimpan.");
+        const ok = await window.syncCloudState();
+        if (ok) {
+            closeModal('accountModal');
+            showToast("Profil tersimpan ke Google.");
+        }
     }
 
     function setHistoryFilter(val, btn) {
@@ -2035,12 +1160,9 @@
     }
 
     function openHistoryModal() {
-        const searchEl = $('historySearch');
-        if (searchEl) searchEl.value = '';
+        $('historySearch').value = '';
         historyFilter = 'ALL';
-        document.querySelectorAll('#historyChips .filter-chip').forEach(c => {
-            c.classList.toggle('active', c.dataset.filter === 'ALL');
-        });
+        document.querySelectorAll('#historyChips .filter-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === 'ALL'));
         renderHistoryList();
         openModal('historyModal');
     }
@@ -2050,7 +1172,6 @@
         const y = parseInt(yearSelect.value, 10);
         const totalDays = new Date(y, m + 1, 0).getDate();
         const list = $('historyList');
-        if (!list) return;
         const q = ($('historySearch').value || '').trim().toLowerCase();
         list.innerHTML = '';
 
@@ -2060,75 +1181,56 @@
             const d = appData[key];
             if (!d) continue;
             if (historyFilter !== 'ALL' && d.status !== historyFilter) continue;
-
             const tglStr = `${i} ${monthsName[m]} ${y}`;
-            const hay = `${tglStr} ${d.status} ${d.keterangan || ''}`.toLowerCase();
-            if (q && !hay.includes(q)) continue;
-
+            if (q && !`${tglStr} ${d.status} ${d.keterangan || ''}`.toLowerCase().includes(q)) continue;
             count++;
             const waktu = (d.masuk || d.keluar) ? `${d.masuk || '--:--'} - ${d.keluar || '--:--'}` : 'Tidak ada jam';
             const lemburTxt = d.lembur > 0 ? ` | Lembur ${d.lembur} jam` : '';
             const noteTxt = d.keterangan ? `<span>Catatan: ${escapeHtml(d.keterangan)}</span>` : '';
-            const gpsTxt = d.lat
-                ? `<span>GPS: <a href="https://maps.google.com/?q=${d.lat},${d.lng}" target="_blank" rel="noopener" style="color:var(--izin);font-weight:700;text-decoration:none;">Lihat Peta</a></span>`
-                : '';
-
-            list.innerHTML += `
-                <div class="history-item">
-                    <div>
-                        <strong>${tglStr}</strong>
-                        <span>${waktu}${lemburTxt}</span>
-                        ${noteTxt}
-                        ${gpsTxt}
-                    </div>
-                    <span class="history-badge ${d.status}">${d.status}</span>
-                </div>`;
+            const gpsTxt = d.lat ? `<span>GPS: <a href="https://maps.google.com/?q=${d.lat},${d.lng}" target="_blank" rel="noopener" style="color:var(--izin);font-weight:700;text-decoration:none;">Lihat Peta</a></span>` : '';
+            list.innerHTML += `<div class="history-item"><div><strong>${tglStr}</strong><span>${waktu}${lemburTxt}</span>${noteTxt}${gpsTxt}</div><span class="history-badge ${d.status}">${d.status}</span></div>`;
         }
-
         if (count === 0) {
-            list.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:20px;font-size:0.84rem;">Tidak ada riwayat presensi yang cocok.</div>`;
+            list.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:20px;font-size:0.84rem;">${window.currentUser ? 'Tidak ada riwayat presensi yang cocok.' : 'Masuk dengan Google untuk memuat riwayat.'}</div>`;
         }
     }
 
     function exportJSON() {
-        try {
-            const payload = { profile, appData, exportedAt: new Date().toISOString() };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Backup_Absensi_Kerja_Pro.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast("Backup JSON berhasil diunduh.");
-        } catch {
-            showToast("Gagal mengekspor data JSON.");
-        }
+        const payload = { profile, appData, exportedAt: new Date().toISOString() };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Backup_Absensi_Kerja_Pro.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup JSON diunduh.");
     }
 
     function importJSON(event) {
+        if (!window.currentUser) {
+            openAccountModal();
+            showToast("Masuk dengan Google dulu sebelum mengimpor ke cloud.");
+            event.target.value = '';
+            return;
+        }
         const file = event.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = async function(e) {
             try {
                 const parsed = JSON.parse(e.target.result);
-                if (parsed.appData && typeof parsed.appData === 'object') {
-                    appData = parsed.appData;
-                    safeSetStorage('absensiProData', JSON.stringify(appData));
-                }
+                if (parsed.appData && typeof parsed.appData === 'object') appData = parsed.appData;
                 if (parsed.profile && parsed.profile.name) {
-                    profile = {
-                        name: parsed.profile.name || DEFAULT_PROFILE.name,
-                        role: parsed.profile.role || DEFAULT_PROFILE.role
-                    };
-                    safeSetStorage('absensiProProfile', JSON.stringify(profile));
-                    renderProfile();
+                    profile = { name: parsed.profile.name, role: parsed.profile.role || DEFAULT_PROFILE.role };
                 }
-                if (typeof window.syncCloudState === 'function') window.syncCloudState();
+                renderProfile();
                 renderCalendar();
-                closeModal('accountModal');
-                showToast("Backup data berhasil dipulihkan.");
+                const ok = await window.syncCloudState();
+                if (ok) {
+                    closeModal('accountModal');
+                    showToast("Backup diimpor dan tersimpan ke Google.");
+                }
             } catch {
                 showToast("Format file JSON tidak valid.");
             }
@@ -2148,9 +1250,6 @@
         $('editorBackdrop').classList.remove('active');
     }
 
-    // =========================================================
-    // 7. EKSPOR EXCEL (.xlsx) & CETAK PDF SLIP GAJI
-    // =========================================================
     function getPrevMonthLemburJam(m, y) {
         let prevMonth = m - 1, prevYear = y;
         if (prevMonth < 0) { prevMonth = 11; prevYear = y - 1; }
@@ -2164,57 +1263,27 @@
     }
 
     function generateExcel() {
-        if (typeof XLSX === 'undefined') {
-            showToast("Library Excel sedang dimuat, coba sebentar lagi.");
-            return;
-        }
+        if (typeof XLSX === 'undefined') { showToast("Library Excel sedang dimuat."); return; }
         const m = parseInt(monthSelect.value, 10);
         const y = parseInt(yearSelect.value, 10);
         const periode = $('periodeGaji').textContent;
         const hadirHari = $('detHadirGaji').textContent;
         const { prevMonth, prevYear, totalJam } = getPrevMonthLemburJam(m, y);
-
-        const gajiPokok = $('gajiPokokVal').textContent;
-        const gajiLembur = $('totalLemburVal').textContent;
-        const gajiTotal = $('totalGaji').textContent;
-
-        const now = new Date();
-        const tglCetak = `${now.getDate()} ${monthsName[now.getMonth()]} ${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-
         const wsData = [
             ["SLIP GAJI KARYAWAN", "", "", ""],
             ["Periode:", periode, "", ""],
-            ["", "", "", ""],
-            ["Informasi Karyawan", "", "Rincian Kehadiran", ""],
             ["Nama:", profile.name, "Total Hadir:", `${hadirHari} Hari`],
             ["Posisi:", profile.role, "Total Lembur (Bln Lalu):", `${totalJam} Jam`],
-            ["", "", "", ""],
             ["DESKRIPSI PENDAPATAN", "", "", "NOMINAL (Rp)"],
-            [`Gaji Pokok (@ Rp 272.900 x ${hadirHari} hari)`, "", "", gajiPokok],
-            [`Uang Lemburan (${monthsName[prevMonth]} ${prevYear})`, "", "", gajiLembur],
-            ["TOTAL ESTIMASI DITERIMA", "", "", gajiTotal],
-            ["", "", "", ""],
-            [`Dicetak oleh Absensi Kerja Pro pada: ${tglCetak}`, "", "", ""]
+            [`Gaji Pokok (@ Rp 272.900 x ${hadirHari} hari)`, "", "", $('gajiPokokVal').textContent],
+            [`Uang Lemburan (${monthsName[prevMonth]} ${prevYear})`, "", "", $('totalLemburVal').textContent],
+            ["TOTAL ESTIMASI DITERIMA", "", "", $('totalGaji').textContent]
         ];
-
         const ws = XLSX.utils.aoa_to_sheet(wsData);
-        ws['!merges'] = [
-            { s: { r: 0, c: 0 }, e: { r: 0, c: 3 } },
-            { s: { r: 1, c: 1 }, e: { r: 1, c: 3 } },
-            { s: { r: 3, c: 0 }, e: { r: 3, c: 1 } },
-            { s: { r: 3, c: 2 }, e: { r: 3, c: 3 } },
-            { s: { r: 7, c: 0 }, e: { r: 7, c: 2 } },
-            { s: { r: 8, c: 0 }, e: { r: 8, c: 2 } },
-            { s: { r: 9, c: 0 }, e: { r: 9, c: 2 } },
-            { s: { r: 10, c: 0 }, e: { r: 10, c: 2 } },
-            { s: { r: 12, c: 0 }, e: { r: 12, c: 3 } }
-        ];
-        ws['!cols'] = [{ wch: 20 }, { wch: 26 }, { wch: 24 }, { wch: 20 }];
-
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "Slip Gaji");
         XLSX.writeFile(wb, `Slip_Gaji_${monthsName[m]}_${y}.xlsx`);
-        showToast("Slip Gaji Excel berhasil diunduh.");
+        showToast("Slip Gaji Excel diunduh.");
     }
 
     function printSlipGaji() {
@@ -2222,7 +1291,6 @@
         const y = parseInt(yearSelect.value, 10);
         const { prevMonth, prevYear, totalJam } = getPrevMonthLemburJam(m, y);
         const hadirHari = $('detHadirGaji').textContent;
-
         $('psPeriode').textContent = `Periode: ${$('periodeGaji').textContent}`;
         $('psName').textContent = profile.name;
         $('psRole').textContent = profile.role;
@@ -2233,19 +1301,13 @@
         $('psLemburDesc').textContent = `Uang Lemburan (${monthsName[prevMonth]} ${prevYear})`;
         $('psLemburVal').textContent = $('totalLemburVal').textContent;
         $('psTotalVal').textContent = $('totalGaji').textContent;
-
         const now = new Date();
-        $('psFooter').textContent = `Dicetak oleh Absensi Kerja Pro pada ${now.getDate()} ${monthsName[now.getMonth()]} ${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        $('psFooter').textContent = `Dicetak pada ${now.getDate()} ${monthsName[now.getMonth()]} ${now.getFullYear()}`;
         window.print();
     }
 
-    // =========================================================
-    // 8. KALENDER, SWIPE GESTURE, QUICK MARK & FORM PRESENSI
-    // =========================================================
     function setPill(val) {
-        document.querySelectorAll('.status-pill').forEach(p => {
-            p.className = 'status-pill' + (p.dataset.val === val ? ` active-${val}` : '');
-        });
+        document.querySelectorAll('.status-pill').forEach(p => p.className = 'status-pill' + (p.dataset.val === val ? ` active-${val}` : ''));
         $('statusSelect').value = val;
     }
     function clearPills() {
@@ -2256,69 +1318,41 @@
     function setLembur(val) {
         currentLembur = val;
         $('lemburSelect').value = val;
-        document.querySelectorAll('.lembur-pill').forEach(p => {
-            p.classList.toggle('active-lembur', parseInt(p.dataset.val, 10) === val);
-        });
+        document.querySelectorAll('.lembur-pill').forEach(p => p.classList.toggle('active-lembur', parseInt(p.dataset.val, 10) === val));
         const info = $('lemburInfo');
-        if (val === 0) {
-            info.textContent = 'Tidak ada lembur';
-            info.style.color = 'var(--text-sub)';
-        } else {
-            info.textContent = `Dihitung ${LEMBUR_DURATION[val]} Jam = Rp ${LEMBUR_RATES[val].toLocaleString('id-ID')}`;
-            info.style.color = 'var(--primary)';
-        }
+        info.textContent = val === 0 ? 'Tidak ada lembur' : `Dihitung ${LEMBUR_DURATION[val]} Jam = Rp ${LEMBUR_RATES[val].toLocaleString('id-ID')}`;
+        info.style.color = val === 0 ? 'var(--text-sub)' : 'var(--primary)';
     }
 
-    function quickMarkHadir() {
-        setPill('Hadir');
-        $('jamMasuk').value = '08:00';
-        $('jamKeluar').value = '17:00';
-        setLembur(0);
-        saveData();
-    }
-    function quickMarkLibur() {
-        setPill('Libur');
-        $('jamMasuk').value = '';
-        $('jamKeluar').value = '';
-        setLembur(0);
-        saveData();
-    }
+    function quickMarkHadir() { setPill('Hadir'); $('jamMasuk').value = '08:00'; $('jamKeluar').value = '17:00'; setLembur(0); saveData(); }
+    function quickMarkLibur() { setPill('Libur'); $('jamMasuk').value = ''; $('jamKeluar').value = ''; setLembur(0); saveData(); }
 
-    // Swipe kiri/kanan pada kalender untuk ganti bulan (HP/Android)
     let touchStartX = 0;
     const calSection = $('calendarSection');
-    if (calSection) {
-        calSection.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].clientX;
-        }, { passive: true });
-        calSection.addEventListener('touchend', e => {
-            const diff = e.changedTouches[0].clientX - touchStartX;
-            if (diff < -55) triggerMonthChange(1);
-            else if (diff > 55) triggerMonthChange(-1);
-        }, { passive: true });
-    }
+    calSection.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    calSection.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (diff < -55) triggerMonthChange(1);
+        else if (diff > 55) triggerMonthChange(-1);
+    }, { passive: true });
 
     function triggerMonthChange(dir) {
         let m = parseInt(monthSelect.value, 10) + dir;
         let y = parseInt(yearSelect.value, 10);
-        if (m < 0) { m = 11; y--; }
-        else if (m > 11) { m = 0; y++; }
-        monthSelect.value = m;
-        yearSelect.value = y;
+        if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; }
+        monthSelect.value = m; yearSelect.value = y;
         renderCalendar();
     }
 
     function goToday() {
         const now = new Date();
-        monthSelect.value = now.getMonth();
-        yearSelect.value = now.getFullYear();
+        monthSelect.value = now.getMonth(); yearSelect.value = now.getFullYear();
         selectDate(`${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`, now.getDate(), now.getMonth(), now.getFullYear(), false);
         showToast("Menampilkan bulan saat ini.");
     }
 
     function renderCalendar() {
         const cal = $('calendar');
-        if (!cal) return;
         cal.innerHTML = '';
         const m = parseInt(monthSelect.value, 10);
         const y = parseInt(yearSelect.value, 10);
@@ -2327,33 +1361,18 @@
 
         $('monthDisplay').textContent = monthsName[m];
         $('yearDisplay').textContent = y;
-        safeSetStorage('absensiProView', JSON.stringify({ month: m, year: y }));
 
-        for (let e = 0; e < firstDay; e++) {
-            cal.innerHTML += `<div class="date-empty"></div>`;
-        }
+        for (let e = 0; e < firstDay; e++) cal.innerHTML += `<div class="date-empty"></div>`;
         for (let i = 1; i <= totalDays; i++) {
             const key = `${y}-${m}-${i}`;
             const data = appData[key];
             const isSelected = key === activeKey ? ' selected' : '';
             const cls = 'date-box' + (data ? ` status-${data.status}` : '') + isSelected;
-
             const otBadge = (data && data.lembur > 0) ? `<span class="date-ot">+${data.lembur}j</span>` : '';
-            const noteDot = (data && data.keterangan && data.keterangan.trim() !== '') ? `<span class="date-note-dot" title="Ada keterangan"></span>` : '';
+            const noteDot = (data && data.keterangan && data.keterangan.trim() !== '') ? `<span class="date-note-dot"></span>` : '';
             const statusText = data ? `<span class="date-status-tag">${data.status}${noteDot}</span>` : '';
             const timeText = (data && (data.masuk || data.keluar)) ? `<div class="date-time">${data.masuk || '--:--'} - ${data.keluar || '--:--'}</div>` : '';
-
-            cal.innerHTML += `
-                <div class="${cls}" onclick="selectDate('${key}', ${i}, ${m}, ${y}, true)">
-                    <div class="date-top">
-                        <span class="date-num">${i}</span>
-                        ${otBadge}
-                    </div>
-                    <div>
-                        ${statusText}
-                        ${timeText}
-                    </div>
-                </div>`;
+            cal.innerHTML += `<div class="${cls}" onclick="selectDate('${key}', ${i}, ${m}, ${y}, true)"><div class="date-top"><span class="date-num">${i}</span>${otBadge}</div><div>${statusText}${timeText}</div></div>`;
         }
         updateStats(m, y);
     }
@@ -2367,73 +1386,49 @@
         $('jamKeluar').value = (data && data.keluar) || "";
         setLembur((data && data.lembur) || 0);
         $('keterangan').value = (data && data.keterangan) || "";
-
         currentLat = (data && data.lat) || null;
         currentLng = (data && data.lng) || null;
-        $('locStatus').innerHTML = currentLat
-            ? `<a href="https://maps.google.com/?q=${currentLat},${currentLng}" target="_blank" rel="noopener">Lokasi Tersimpan</a>`
-            : "Belum direkam";
-
+        $('locStatus').innerHTML = currentLat ? `<a href="https://maps.google.com/?q=${currentLat},${currentLng}" target="_blank" rel="noopener">Lokasi Tersimpan</a>` : "Belum direkam";
         renderCalendar();
         if (shouldOpenSheet) openEditorSheet();
     }
 
     function resetModal() {
-        clearPills();
-        $('jamMasuk').value = "";
-        $('jamKeluar').value = "";
-        setLembur(0);
-        $('keterangan').value = "";
-        currentLat = null;
-        currentLng = null;
-        $('locStatus').textContent = "Belum direkam";
-        showToast("Form direset. Klik Simpan untuk menghapus data tanggal.");
+        clearPills(); $('jamMasuk').value = ""; $('jamKeluar').value = ""; setLembur(0); $('keterangan').value = "";
+        currentLat = null; currentLng = null; $('locStatus').textContent = "Belum direkam";
+        showToast("Form direset.");
     }
 
-    function saveData() {
-        if (!activeKey) {
-            showToast("Pilih tanggal di kalender terlebih dahulu.");
+    async function saveData() {
+        if (!window.currentUser) {
+            openAccountModal();
+            showToast("Masuk dengan Google dulu untuk menyimpan presensi.");
             return;
         }
+        if (!activeKey) { showToast("Pilih tanggal di kalender."); return; }
         const status = $('statusSelect').value;
         const jamMasuk = $('jamMasuk').value;
+        if (status === "Hadir" && jamMasuk === "") { showToast("Status Hadir wajib mengisi Jam Masuk."); return; }
 
-        if (status === "Hadir" && jamMasuk === "") {
-            showToast("Status Hadir wajib mengisi Jam Masuk.");
-            return;
-        }
-
-        if (status === "") {
-            delete appData[activeKey];
-            showToast("Data presensi tanggal ini dihapus.");
-        } else {
+        if (status === "") delete appData[activeKey];
+        else {
             appData[activeKey] = {
-                status: status,
-                masuk: jamMasuk,
-                keluar: $('jamKeluar').value,
-                lembur: currentLembur,
-                lemburBayaran: LEMBUR_RATES[currentLembur],
-                keterangan: $('keterangan').value.trim(),
-                lat: currentLat,
-                lng: currentLng
+                status, masuk: jamMasuk, keluar: $('jamKeluar').value,
+                lembur: currentLembur, lemburBayaran: LEMBUR_RATES[currentLembur],
+                keterangan: $('keterangan').value.trim(), lat: currentLat, lng: currentLng
             };
-            showToast("Presensi berhasil disimpan.");
         }
 
-        safeSetStorage('absensiProData', JSON.stringify(appData));
-        if (typeof window.syncCloudState === 'function') window.syncCloudState();
         renderCalendar();
         closeEditorSheet();
+        const ok = await window.syncCloudState();
+        if (ok) showToast("Presensi tersimpan ke Google.");
     }
 
-    // =========================================================
-    // 9. STATISTIK, GAJI (PERIODE 16-15) & LEMBUR
-    // =========================================================
     function updateStats(m, y) {
         let hadirGaji = 0, liburGaji = 0, sakitGaji = 0, izinGaji = 0;
         const startGaji = new Date(y, m - 1, 16);
         const endGaji   = new Date(y, m, 15);
-
         for (let d = new Date(startGaji); d <= endGaji; d.setDate(d.getDate() + 1)) {
             const data = appData[`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`];
             if (!data) continue;
@@ -2442,18 +1437,15 @@
             if (data.status === 'Sakit') sakitGaji++;
             if (data.status === 'Izin')  izinGaji++;
         }
-
         $('totalHadir').textContent = hadirGaji;
         $('totalLibur').textContent = liburGaji;
         $('totalSakitIzin').textContent = sakitGaji + izinGaji;
-
         $('detHadir').textContent = `${hadirGaji} Hari`;
         $('detLibur').textContent = `${liburGaji} Hari`;
         $('detSakit').textContent = `${sakitGaji} Hari`;
         $('detIzin').textContent  = `${izinGaji} Hari`;
         $('detHadirGaji').textContent = hadirGaji;
 
-        // Lemburan (Jam) di bulan aktif
         let c15 = 0, c25 = 0, c45 = 0, c55 = 0, lemburJamAktif = 0;
         const totalDaysActive = new Date(y, m + 1, 0).getDate();
         for (let i = 1; i <= totalDaysActive; i++) {
@@ -2466,7 +1458,6 @@
                 if (d.lembur === 4) c55++;
             }
         }
-
         $('totalJamLembur').textContent = lemburJamAktif;
         $('l15').textContent = `${c15}x (${c15 * 1.5} Jam)`;
         $('l25').textContent = `${c25}x (${c25 * 2.5} Jam)`;
@@ -2474,7 +1465,6 @@
         $('l55').textContent = `${c55}x (${c55 * 5.5} Jam)`;
         $('totJamM').textContent = lemburJamAktif;
 
-        // Uang Lemburan diambil dari bulan sebelumnya
         let prevMonth = m - 1, prevYear = y;
         if (prevMonth < 0) { prevMonth = 11; prevYear = y - 1; }
         const lastDayPrev = new Date(prevYear, prevMonth + 1, 0).getDate();
@@ -2483,12 +1473,10 @@
             const d = appData[`${prevYear}-${prevMonth}-${i}`];
             if (d && d.lemburBayaran) lemburUangPrev += d.lemburBayaran;
         }
-
         const gajiPokok = hadirGaji * DAILY_RATE;
-        const totalGaji = gajiPokok + lemburUangPrev;
         $('gajiPokokVal').textContent = gajiPokok.toLocaleString('id-ID');
         $('totalLemburVal').textContent = lemburUangPrev.toLocaleString('id-ID');
-        $('totalGaji').textContent = totalGaji.toLocaleString('id-ID');
+        $('totalGaji').textContent = (gajiPokok + lemburUangPrev).toLocaleString('id-ID');
 
         const pStart = `16 ${monthsShort[startGaji.getMonth()]}`;
         const pEnd   = `15 ${monthsShort[endGaji.getMonth()]}`;
@@ -2497,25 +1485,18 @@
         $('lemburLabel').textContent = `Lemburan (1-${lastDayPrev} ${monthsShort[prevMonth]})`;
     }
 
-    // Fallback aman untuk fungsi Google Auth sebelum module dimuat
-    window.syncCloudState = window.syncCloudState || function () {};
-    window.loginWithGoogle = window.loginWithGoogle || function () {
-        showToast('Konfigurasi Google Sign-In belum aktif. Data tetap tersimpan lokal.');
-    };
-    window.logoutGoogle = window.logoutGoogle || function () {
-        window.currentUser = null;
-        renderProfile();
-        showToast('Anda keluar dari sesi.');
+    window.syncCloudState = async function () { showToast("Menyiapkan koneksi Google..."); return false; };
+    window.loginWithGoogle = async function () { showToast("Memuat modul Google Sign-In..."); };
+    window.logoutGoogle = async function () {
+        appData = {}; profile = { ...DEFAULT_PROFILE }; clearLocalAppCache(); renderProfile(); renderCalendar();
     };
 
-    // Inisialisasi awal tanpa membuka bottom sheet otomatis di mobile
     const initM = parseInt(monthSelect.value, 10);
     const initY = parseInt(yearSelect.value, 10);
     const initD = (initM === todayObj.getMonth() && initY === todayObj.getFullYear()) ? todayObj.getDate() : 16;
     selectDate(`${initY}-${initM}-${initD}`, initD, initM, initY, false);
 </script>
 
-<!-- Firebase Authentication (Google Sign-In) & Cloud Firestore Sync (aman dengan try/catch) -->
 <script type="module">
     const firebaseConfig = {
         apiKey: "AIzaSyACr-Y_Sswjp4enHl8pKtHO1_q-6nclMS8",
@@ -2528,48 +1509,18 @@
         measurementId: "G-9WGG81JQQH"
     };
 
-    let auth = null;
-    let db = null;
-    let rtdb = null;
-    let provider = null;
-    let fsModGlobal = null;
-    let rtdbModGlobal = null;
+    let auth = null, db = null, rtdb = null, provider = null, unsubDoc = null;
 
-    function updateSyncPill(isCloud, label) {
+    function updateSyncPill(state, label) {
         const pill = document.getElementById('syncStatus');
         const txt = document.getElementById('syncText');
         if (!pill || !txt) return;
-        if (isCloud) {
-            pill.classList.remove('offline');
-            txt.textContent = label || 'Tersinkron Cloud';
-        } else {
-            pill.classList.add('offline');
-            txt.textContent = label || 'Tersimpan Lokal';
-        }
+        pill.classList.toggle('offline', state !== 'cloud');
+        txt.textContent = label;
     }
 
-    // Menerapkan data dari cloud ke aplikasi & localStorage
-    function applyRemoteData(remote) {
-        if (!remote || typeof remote !== 'object') return false;
-        let updated = false;
-
-        if (remote.appData && typeof remote.appData === 'object') {
-            appData = remote.appData;
-            safeSetStorage('absensiProData', JSON.stringify(appData));
-            updated = true;
-        }
-        if (remote.profile && remote.profile.name) {
-            profile = {
-                name: remote.profile.name,
-                role: remote.profile.role || DEFAULT_PROFILE.role
-            };
-            safeSetStorage('absensiProProfile', JSON.stringify(profile));
-            updated = true;
-        }
-        return updated;
-    }
-
-    async function initFirebaseSafely() {
+    async function initCloudOnly() {
+        clearLocalAppCache();
         try {
             const [appMod, authMod, fsMod, rtdbMod] = await Promise.all([
                 import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
@@ -2578,130 +1529,126 @@
                 import("https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js")
             ]);
 
-            fsModGlobal = fsMod;
-            rtdbModGlobal = rtdbMod;
-
             const fbApp = appMod.initializeApp(firebaseConfig);
             auth = authMod.getAuth(fbApp);
             db = fsMod.getFirestore(fbApp);
             rtdb = rtdbMod.getDatabase(fbApp);
             provider = new authMod.GoogleAuthProvider();
 
-            // Simpan ke Firestore DAN Realtime Database sekaligus
             window.syncCloudState = async function () {
-                if (!window.currentUser) return;
+                if (!window.currentUser) {
+                    showToast('Masuk dengan Google dulu.');
+                    return false;
+                }
                 const uid = window.currentUser.uid;
-                const payload = {
-                    appData,
-                    profile,
-                    updatedAt: new Date().toISOString()
-                };
-
+                const payload = { appData, profile, updatedAt: new Date().toISOString() };
                 try {
                     const fsRef = fsMod.doc(db, 'artifacts', 'default-app-id', 'users', uid, 'absensi', 'state');
                     await fsMod.setDoc(fsRef, payload, { merge: true });
                 } catch (e) {
-                    console.warn('Firestore save dilewati:', e.message);
+                    console.warn('Firestore write error:', e);
+                    showToast('Gagal simpan ke Firestore (cek Rules).');
+                    return false;
                 }
-
                 try {
                     const rtdbRef = rtdbMod.ref(rtdb, `users/${uid}/absensi`);
                     await rtdbMod.set(rtdbRef, payload);
-                } catch (e) {
-                    console.warn('RTDB save dilewati:', e.message);
-                }
-
-                updateSyncPill(true, 'Tersinkron Cloud');
+                } catch {}
+                updateSyncPill('cloud', 'Tersimpan di Google');
+                return true;
             };
 
-            // Fungsi Login Google (Popup + fallback Redirect untuk HP)
             window.loginWithGoogle = async function () {
-                if (!auth || !provider) {
-                    showToast('Konfigurasi Google Sign-In belum siap.');
-                    return;
-                }
                 try {
-                    const result = await authMod.signInWithPopup(auth, provider);
-                    window.currentUser = result.user;
-                    showToast(`Berhasil masuk sebagai ${result.user.displayName || result.user.email}`);
+                    const res = await authMod.signInWithPopup(auth, provider);
+                    window.currentUser = res.user;
+                    showToast(`Masuk sebagai ${res.user.displayName || res.user.email}`);
                 } catch (err) {
                     if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
                         await authMod.signInWithRedirect(auth, provider);
                     } else {
-                        console.error('Login error:', err);
-                        showToast(`Gagal login Google: ${err.code || err.message}`);
+                        showToast(`Gagal login: ${err.code || err.message}`);
                     }
                 }
             };
 
             window.logoutGoogle = async function () {
-                if (!auth) return;
-                try {
-                    await authMod.signOut(auth);
-                    window.currentUser = null;
-                    updateSyncPill(false, 'Tersimpan Lokal');
-                    renderProfile();
-                    showToast('Anda telah keluar dari akun Google.');
-                } catch (err) {
-                    showToast('Gagal keluar dari akun.');
-                }
+                if (unsubDoc) { unsubDoc(); unsubDoc = null; }
+                await authMod.signOut(auth);
+                window.currentUser = null;
+                appData = {};
+                profile = { ...DEFAULT_PROFILE };
+                clearLocalAppCache();
+                updateSyncPill('offline', 'Wajib Login Google');
+                renderProfile();
+                renderCalendar();
+                showToast('Keluar dari akun Google.');
             };
 
-            // Cek status login & muat data lama otomatis
             authMod.onAuthStateChanged(auth, async (user) => {
+                if (unsubDoc) { unsubDoc(); unsubDoc = null; }
+                clearLocalAppCache();
                 window.currentUser = user || null;
-                if (user) {
-                    const uid = user.uid;
-                    if (!profile.name || profile.name === DEFAULT_PROFILE.name) {
-                        if (user.displayName) profile.name = user.displayName;
-                    }
 
-                    let loaded = false;
-
-                    // 1. Coba baca dari Firestore (path default)
-                    try {
-                        const fsRef = fsMod.doc(db, 'artifacts', 'default-app-id', 'users', uid, 'absensi', 'state');
-                        const snap = await fsMod.getDoc(fsRef);
-                        if (snap.exists()) {
-                            loaded = applyRemoteData(snap.data());
-                        }
-                    } catch (e) {
-                        console.warn('Firestore load dilewati:', e.message);
-                    }
-
-                    // 2. Jika belum ketemu, coba baca dari Realtime Database
-                    if (!loaded) {
-                        try {
-                            const rtdbRef = rtdbMod.ref(rtdb, `users/${uid}/absensi`);
-                            const snap = await rtdbMod.get(rtdbRef);
-                            if (snap.exists()) {
-                                loaded = applyRemoteData(snap.val());
-                            }
-                        } catch (e) {
-                            console.warn('RTDB load dilewati:', e.message);
-                        }
-                    }
-
-                    // 3. Jika memang belum ada data di cloud sama sekali, unggah data lokal saat ini
-                    if (!loaded) {
-                        await window.syncCloudState();
-                    }
-
-                    updateSyncPill(true, 'Tersinkron Cloud');
-                } else {
-                    updateSyncPill(false, 'Tersimpan Lokal');
+                if (!user) {
+                    appData = {};
+                    profile = { ...DEFAULT_PROFILE };
+                    updateSyncPill('offline', 'Wajib Login Google');
+                    renderProfile();
+                    renderCalendar();
+                    return;
                 }
 
-                if (typeof renderProfile === 'function') renderProfile();
-                if (typeof renderCalendar === 'function') renderCalendar();
+                const uid = user.uid;
+                const ref = fsMod.doc(db, 'artifacts', 'default-app-id', 'users', uid, 'absensi', 'state');
+                updateSyncPill('offline', 'Memuat Cloud...');
+
+                // Cek RTDB sekali jika Firestore kosong
+                try {
+                    const snap = await fsMod.getDoc(ref);
+                    if (!snap.exists()) {
+                        const rtSnap = await rtdbMod.get(rtdbMod.ref(rtdb, `users/${uid}/absensi`));
+                        if (rtSnap.exists()) {
+                            const rv = rtSnap.val() || {};
+                            if (rv.appData || rv.profile) {
+                                await fsMod.setDoc(ref, {
+                                    appData: rv.appData || {},
+                                    profile: rv.profile || { name: user.displayName || DEFAULT_PROFILE.name, role: DEFAULT_PROFILE.role },
+                                    updatedAt: new Date().toISOString()
+                                }, { merge: true });
+                            }
+                        }
+                    }
+                } catch {}
+
+                unsubDoc = fsMod.onSnapshot(ref, (snap) => {
+                    if (snap.exists()) {
+                        const d = snap.data() || {};
+                        appData = (d.appData && typeof d.appData === 'object') ? d.appData : {};
+                        profile = {
+                            name: (d.profile && d.profile.name) || user.displayName || DEFAULT_PROFILE.name,
+                            role: (d.profile && d.profile.role) || DEFAULT_PROFILE.role
+                        };
+                    } else {
+                        appData = {};
+                        profile = { name: user.displayName || DEFAULT_PROFILE.name, role: DEFAULT_PROFILE.role };
+                    }
+                    updateSyncPill('cloud', 'Tersimpan di Google');
+                    renderProfile();
+                    renderCalendar();
+                }, (err) => {
+                    console.warn('Firestore snapshot error:', err);
+                    updateSyncPill('offline', 'Akses Cloud Ditolak');
+                    showToast('Cek Firestore Rules untuk akun ini.');
+                });
             });
         } catch (err) {
-            console.warn('Firebase berjalan dalam mode lokal:', err);
-            updateSyncPill(false, 'Mode Lokal');
+            console.warn('Init Firebase gagal:', err);
+            updateSyncPill('offline', 'Cloud Tidak Tersedia');
         }
     }
 
-    initFirebaseSafely();
+    initCloudOnly();
 </script>
 </body>
 </html>
