@@ -13,7 +13,30 @@
 
     <!-- Library SheetJS untuk Ekspor Excel (.xlsx) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyACr-Y_Sswjp4enHl8pKtHO1_q-6nclMS8",
+    authDomain: "kehadiran-kerja.firebaseapp.com",
+    databaseURL: "https://kehadiran-kerja-default-rtdb.firebaseio.com",
+    projectId: "kehadiran-kerja",
+    storageBucket: "kehadiran-kerja.firebasestorage.app",
+    messagingSenderId: "628568396399",
+    appId: "1:628568396399:web:648db93c8a2db61da5339a",
+    measurementId: "G-9WGG81JQQH"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
     <style>
         /* =========================================================
            1. VARIABEL TEMA, AKSEN DINAMIS & NEON GLOW
@@ -2523,12 +2546,7 @@
                 appId: "1:628568396399:web:648db93c8a2db61da5339a",
                 measurementId: "G-9WGG81JQQH"
             };
-            const [appMod, authMod, fsMod] = await Promise.all([
-                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
-                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
-                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
-            ]);
-
+           
             const fbApp = appMod.initializeApp(firebaseConfig);
             auth = authMod.getAuth(fbApp);
             db = fsMod.getFirestore(fbApp);
