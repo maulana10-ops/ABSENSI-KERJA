@@ -586,7 +586,7 @@
                 <button class="btn-icon" onclick="openStyleModal()" title="Gaya & Tampilan">
                     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
                 </button>
-                <button type="button" class="btn-outline" style="width:100%;margin-top:8px;" onclick="loginWithGoogle(true)">Masuk via Redirect (Alternatif)</button>
+                
             </div>
         </header>
 
@@ -984,11 +984,14 @@
     // Cloud-only state (tidak disimpan di localStorage perangkat)
     let appData = {};
     let profile = { ...DEFAULT_PROFILE };
+    let uiSettings = { darkTheme: false, accent: 'indigo', neonGlow: false };
     let activeKey = "";
     let currentLembur = 0;
     let currentLat = null;
     let currentLng = null;
     let historyFilter = "ALL";
+    let localSyncRev = 0;
+    let isSyncingCloud = false;
     window.currentUser = null;
 
     function $(id) { return document.getElementById(id); }
@@ -1040,37 +1043,72 @@
     setInterval(updateLiveClock, 1000);
     if ($('footerYear')) $('footerYear').textContent = new Date().getFullYear();
 
-    function applyTheme(isDark) {
-        document.body.classList.toggle('dark-theme', Boolean(isDark));
+    function saveLocalUiSettings() {
+        try { localStorage.setItem('absensiUiSettings', JSON.stringify(uiSettings)); } catch {}
+    }
+
+    function loadLocalUiSettings() {
+        try {
+            const raw = localStorage.getItem('absensiUiSettings');
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+                uiSettings = {
+                    darkTheme: Boolean(parsed.darkTheme),
+                    accent: ['indigo','emerald','rose','amber','cyan'].includes(parsed.accent) ? parsed.accent : 'indigo',
+                    neonGlow: Boolean(parsed.neonGlow)
+                };
+            }
+        } catch {}
+    }
+
+    function applyUiSettings(settings, persistCloud = false) {
+        if (!settings || typeof settings !== 'object') return;
+        uiSettings = {
+            darkTheme: Boolean(settings.darkTheme),
+            accent: ['indigo','emerald','rose','amber','cyan'].includes(settings.accent) ? settings.accent : 'indigo',
+            neonGlow: Boolean(settings.neonGlow)
+        };
+        document.body.classList.toggle('dark-theme', uiSettings.darkTheme);
         const dmToggle = $('darkModeToggle');
-        if (dmToggle) dmToggle.checked = Boolean(isDark);
+        if (dmToggle) dmToggle.checked = uiSettings.darkTheme;
         const iconSun = $('iconSun');
         if (iconSun) {
-            iconSun.innerHTML = isDark
+            iconSun.innerHTML = uiSettings.darkTheme
                 ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'
                 : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
         }
+        document.body.setAttribute('data-accent', uiSettings.accent);
+        document.querySelectorAll('.swatch-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.accent === uiSettings.accent);
+        });
+        document.body.classList.toggle('neon-glow', uiSettings.neonGlow);
+        const neonToggle = $('neonToggle');
+        if (neonToggle) neonToggle.checked = uiSettings.neonGlow;
+        const btnNeonTop = $('btnNeonTop');
+        if (btnNeonTop) btnNeonTop.classList.toggle('active-toggle', uiSettings.neonGlow);
+        saveLocalUiSettings();
+        if (persistCloud && window.currentUser) {
+            window.syncCloudState({ silent: true });
+        }
+    }
+
+    function applyTheme(isDark) {
+        applyUiSettings({ ...uiSettings, darkTheme: Boolean(isDark) }, true);
     }
     function toggleTheme() { applyTheme(!document.body.classList.contains('dark-theme')); }
 
     function setAccent(accent) {
-        const valid = ['indigo', 'emerald', 'rose', 'amber', 'cyan'];
-        const chosen = valid.includes(accent) ? accent : 'indigo';
-        document.body.setAttribute('data-accent', chosen);
-        document.querySelectorAll('.swatch-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.accent === chosen);
-        });
+        applyUiSettings({ ...uiSettings, accent }, true);
     }
-    setAccent('indigo');
 
     function toggleNeonGlow(forceState) {
         const next = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('neon-glow');
-        document.body.classList.toggle('neon-glow', next);
-        const neonToggle = $('neonToggle');
-        if (neonToggle) neonToggle.checked = next;
-        const btnNeonTop = $('btnNeonTop');
-        if (btnNeonTop) btnNeonTop.classList.toggle('active-toggle', next);
+        applyUiSettings({ ...uiSettings, neonGlow: next }, true);
     }
+
+    loadLocalUiSettings();
+    applyUiSettings(uiSettings, false);
 
     function renderProfile() {
         const user = window.currentUser || null;
@@ -1612,25 +1650,35 @@
             rtdb = rtdbMod.getDatabase(fbApp);
             provider = new authMod.GoogleAuthProvider();
 
-            window.syncCloudState = async function () {
+            window.syncCloudState = async function (opts = {}) {
                 if (!window.currentUser) {
-                    showToast('Masuk dengan Google dulu.');
+                    if (!opts.silent) showToast('Masuk dengan Google dulu.');
                     return false;
                 }
                 const uid = window.currentUser.uid;
-                const payload = { appData, profile, updatedAt: new Date().toISOString() };
+                const rev = ++localSyncRev;
+                isSyncingCloud = true;
+                const payload = {
+                    appData: JSON.parse(JSON.stringify(appData)),
+                    profile: { ...profile },
+                    uiSettings: { ...uiSettings },
+                    syncRev: rev,
+                    updatedAt: new Date().toISOString()
+                };
                 try {
                     const fsRef = fsMod.doc(db, 'artifacts', 'default-app-id', 'users', uid, 'absensi', 'state');
-                    await fsMod.setDoc(fsRef, payload, { merge: true });
+                    await fsMod.setDoc(fsRef, payload);
                 } catch (e) {
                     console.warn('Firestore write error:', e);
-                    showToast('Gagal simpan ke Firestore (cek Rules).');
+                    isSyncingCloud = false;
+                    if (!opts.silent) showToast('Gagal simpan ke Firestore (cek Rules).');
                     return false;
                 }
                 try {
                     const rtdbRef = rtdbMod.ref(rtdb, `users/${uid}/absensi`);
                     await rtdbMod.set(rtdbRef, payload);
                 } catch {}
+                isSyncingCloud = false;
                 updateSyncPill('cloud', 'Tersimpan di Google');
                 return true;
             };
@@ -1739,13 +1787,20 @@
                 } catch {}
 
                 unsubDoc = fsMod.onSnapshot(ref, (snap) => {
+                    if (isSyncingCloud) return;
                     if (snap.exists()) {
                         const d = snap.data() || {};
+                        const remoteRev = Number(d.syncRev || 0);
+                        if (remoteRev < localSyncRev) return;
+                        localSyncRev = remoteRev;
                         appData = (d.appData && typeof d.appData === 'object') ? d.appData : {};
                         profile = {
                             name: (d.profile && d.profile.name) || user.displayName || DEFAULT_PROFILE.name,
                             role: (d.profile && d.profile.role) || DEFAULT_PROFILE.role
                         };
+                        if (d.uiSettings && typeof d.uiSettings === 'object') {
+                            applyUiSettings(d.uiSettings, false);
+                        }
                     } else {
                         appData = {};
                         profile = { name: user.displayName || DEFAULT_PROFILE.name, role: DEFAULT_PROFILE.role };
