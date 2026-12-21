@@ -333,13 +333,35 @@
 
         .editor-close-btn, .sheet-handle { display: none; }
         .form-date-label { font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
-        .quick-mark-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+        .quick-mark-wrap { margin-bottom: 12px; }
+        .quick-mark-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+        .btn-quick-manage {
+            border: none; background: transparent; color: var(--primary); font-family: inherit;
+            font-size: 0.68rem; font-weight: 700; cursor: pointer; padding: 2px 6px; border-radius: 6px;
+        }
+        .btn-quick-manage:hover { background: var(--primary-bg); }
+        .quick-mark-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
         .btn-quick {
             padding: 7px 8px; border-radius: 10px; border: 1px dashed var(--border-line);
             background: var(--surface-sub); color: var(--text-sub); font-family: inherit;
             font-size: 0.68rem; font-weight: 700; cursor: pointer; transition: 0.16s;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .btn-quick:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+        .preset-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+        .preset-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 10px 12px; border-radius: 12px; background: var(--surface-sub); border: 1px solid var(--border-line);
+        }
+        .preset-meta strong { display: block; font-size: 0.82rem; }
+        .preset-meta span { font-size: 0.7rem; color: var(--text-sub); font-family: 'Space Mono', monospace; }
+        .preset-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .btn-mini {
+            padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border-line);
+            background: var(--surface-solid); color: var(--text); font-family: inherit;
+            font-size: 0.7rem; font-weight: 700; cursor: pointer;
+        }
+        .btn-mini.danger { color: var(--libur); border-color: var(--libur-bd); background: var(--libur-bg); }
 
         .field-group { margin-bottom: 12px; }
         .field-label { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 6px; }
@@ -669,9 +691,12 @@
                     </div>
                     <div class="form-date-label" id="modalDate">Pilih tanggal di kalender</div>
 
-                    <div class="quick-mark-row">
-                        <button type="button" class="btn-quick" onclick="quickMarkHadir()">Cepat: Hadir 08:00-17:00</button>
-                        <button type="button" class="btn-quick" onclick="quickMarkLibur()">Cepat: Tandai Libur</button>
+                    <div class="quick-mark-wrap">
+                        <div class="quick-mark-head">
+                            <span class="field-label" style="margin:0;">Template Cepat</span>
+                            <button type="button" class="btn-quick-manage" onclick="openQuickPresetModal()">Atur / Edit</button>
+                        </div>
+                        <div class="quick-mark-row" id="quickPresetRow"></div>
                     </div>
 
                     <select id="statusSelect" style="display:none;">
@@ -871,6 +896,61 @@
             </div>
         </div>
         <div class="history-list" id="historyList"></div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="quickPresetModal" onclick="if(event.target===this) closeModal('quickPresetModal')">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div class="modal-title">Kelola Template Cepat</div>
+            <button class="btn-icon" onclick="closeModal('quickPresetModal')">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <div class="preset-list" id="presetManageList"></div>
+
+        <div class="salary-divider" style="margin:12px 0;"></div>
+        <div class="field-label" id="presetFormTitle">Tambah / Edit Template</div>
+        <input type="hidden" id="presetEditId">
+        <div class="field-group">
+            <span class="field-label">Nama Tombol</span>
+            <input type="text" id="presetLabel" class="text-input" placeholder="Contoh: Shift Pagi 07:00-15:00">
+        </div>
+        <div class="field-group">
+            <span class="field-label">Status</span>
+            <select id="presetStatus" class="text-input">
+                <option value="Hadir">Hadir</option>
+                <option value="Libur">Libur</option>
+                <option value="Sakit">Sakit</option>
+                <option value="Izin">Izin</option>
+            </select>
+        </div>
+        <div class="field-group">
+            <span class="field-label">Jam Masuk & Keluar</span>
+            <div class="time-row">
+                <input type="time" id="presetMasuk" class="time-input">
+                <input type="time" id="presetKeluar" class="time-input">
+            </div>
+        </div>
+        <div class="field-group">
+            <span class="field-label">Lembur Bawaan (Jam)</span>
+            <select id="presetLembur" class="text-input">
+                <option value="0">0 Jam</option>
+                <option value="1">1 Jam</option>
+                <option value="2">2 Jam</option>
+                <option value="3">3 Jam</option>
+                <option value="4">4 Jam</option>
+            </select>
+        </div>
+        <div class="field-group">
+            <span class="field-label">Keterangan Bawaan</span>
+            <input type="text" id="presetKet" class="text-input" placeholder="Opsional">
+        </div>
+        <div class="form-actions">
+            <button type="button" class="btn-save" onclick="saveQuickPresetForm()">Simpan Template</button>
+            <button type="button" class="btn-reset" onclick="resetQuickPresetForm()">Reset Form</button>
+        </div>
     </div>
 </div>
 
@@ -1385,8 +1465,145 @@
         info.style.color = val === 0 ? 'var(--text-sub)' : 'var(--primary)';
     }
 
-    function quickMarkHadir() { setPill('Hadir'); $('jamMasuk').value = '08:00'; $('jamKeluar').value = '17:00'; setLembur(0); saveData(); }
-    function quickMarkLibur() { setPill('Libur'); $('jamMasuk').value = ''; $('jamKeluar').value = ''; setLembur(0); saveData(); }
+    const DEFAULT_QUICK_PRESETS = [
+        { id: 'preset-hadir', label: 'Hadir 08:00-17:00', status: 'Hadir', masuk: '08:00', keluar: '17:00', lembur: 0, keterangan: '' },
+        { id: 'preset-libur', label: 'Tandai Libur', status: 'Libur', masuk: '', keluar: '', lembur: 0, keterangan: '' }
+    ];
+    let quickPresets = JSON.parse(JSON.stringify(DEFAULT_QUICK_PRESETS));
+
+    function loadQuickPresets() {
+        try {
+            const raw = localStorage.getItem('absensiQuickPresets');
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                quickPresets = parsed.map((p, idx) => ({
+                    id: String(p.id || `preset-${idx}`),
+                    label: String(p.label || 'Template').trim() || 'Template',
+                    status: ['Hadir','Libur','Sakit','Izin'].includes(p.status) ? p.status : 'Hadir',
+                    masuk: String(p.masuk || ''),
+                    keluar: String(p.keluar || ''),
+                    lembur: [0,1,2,3,4].includes(Number(p.lembur)) ? Number(p.lembur) : 0,
+                    keterangan: String(p.keterangan || '')
+                }));
+            }
+        } catch {}
+    }
+
+    function saveQuickPresets(persistCloud = true) {
+        try { localStorage.setItem('absensiQuickPresets', JSON.stringify(quickPresets)); } catch {}
+        renderQuickPresetButtons();
+        renderPresetManageList();
+        if (persistCloud && window.currentUser) {
+            window.syncCloudState({ silent: true });
+        }
+    }
+
+    function renderQuickPresetButtons() {
+        const row = $('quickPresetRow');
+        if (!row) return;
+        if (!quickPresets.length) {
+            row.innerHTML = `<button type="button" class="btn-quick" style="grid-column:1/-1;" onclick="openQuickPresetModal()">+ Tambah Template Cepat</button>`;
+            return;
+        }
+        row.innerHTML = quickPresets.map(p =>
+            `<button type="button" class="btn-quick" title="${escapeHtml(p.label)}" onclick="applyQuickPreset('${escapeHtml(p.id)}')">${escapeHtml(p.label)}</button>`
+        ).join('');
+    }
+
+    function applyQuickPreset(id) {
+        const p = quickPresets.find(item => item.id === id);
+        if (!p) return;
+        setPill(p.status);
+        $('jamMasuk').value = p.masuk || '';
+        $('jamKeluar').value = p.keluar || '';
+        setLembur(Number(p.lembur || 0));
+        if (p.keterangan) $('keterangan').value = p.keterangan;
+        saveData();
+    }
+
+    function resetQuickPresetForm() {
+        $('presetEditId').value = '';
+        $('presetFormTitle').textContent = 'Tambah Template Baru';
+        $('presetLabel').value = '';
+        $('presetStatus').value = 'Hadir';
+        $('presetMasuk').value = '08:00';
+        $('presetKeluar').value = '17:00';
+        $('presetLembur').value = '0';
+        $('presetKet').value = '';
+    }
+
+    function openQuickPresetModal(editId = '') {
+        renderPresetManageList();
+        if (editId) {
+            const p = quickPresets.find(item => item.id === editId);
+            if (p) {
+                $('presetEditId').value = p.id;
+                $('presetFormTitle').textContent = 'Edit Template';
+                $('presetLabel').value = p.label;
+                $('presetStatus').value = p.status;
+                $('presetMasuk').value = p.masuk || '';
+                $('presetKeluar').value = p.keluar || '';
+                $('presetLembur').value = String(p.lembur || 0);
+                $('presetKet').value = p.keterangan || '';
+            }
+        } else {
+            resetQuickPresetForm();
+        }
+        openModal('quickPresetModal');
+    }
+
+    function renderPresetManageList() {
+        const box = $('presetManageList');
+        if (!box) return;
+        if (!quickPresets.length) {
+            box.innerHTML = `<div style="font-size:0.78rem;color:var(--text-sub);text-align:center;padding:10px;">Belum ada template. Tambahkan di bawah.</div>`;
+            return;
+        }
+        box.innerHTML = quickPresets.map(p => {
+            const jam = (p.masuk || p.keluar) ? `${p.masuk || '--:--'}-${p.keluar || '--:--'}` : 'Tanpa jam';
+            return `<div class="preset-item">
+                <div class="preset-meta">
+                    <strong>${escapeHtml(p.label)}</strong>
+                    <span>${escapeHtml(p.status)} • ${escapeHtml(jam)} • Lembur ${Number(p.lembur || 0)}j</span>
+                </div>
+                <div class="preset-actions">
+                    <button type="button" class="btn-mini" onclick="openQuickPresetModal('${escapeHtml(p.id)}')">Edit</button>
+                    <button type="button" class="btn-mini danger" onclick="deleteQuickPreset('${escapeHtml(p.id)}')">Hapus</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function saveQuickPresetForm() {
+        const label = ($('presetLabel').value || '').trim();
+        if (!label) { showToast('Nama tombol template wajib diisi.'); return; }
+        const status = ['Hadir','Libur','Sakit','Izin'].includes($('presetStatus').value) ? $('presetStatus').value : 'Hadir';
+        const masuk = $('presetMasuk').value || '';
+        const keluar = $('presetKeluar').value || '';
+        const lembur = [0,1,2,3,4].includes(Number($('presetLembur').value)) ? Number($('presetLembur').value) : 0;
+        const keterangan = ($('presetKet').value || '').trim();
+        const editId = $('presetEditId').value;
+
+        if (editId) {
+            quickPresets = quickPresets.map(p => p.id === editId ? { id: editId, label, status, masuk, keluar, lembur, keterangan } : p);
+            showToast('Template cepat diperbarui.');
+        } else {
+            quickPresets.push({ id: `preset-${Date.now()}`, label, status, masuk, keluar, lembur, keterangan });
+            showToast('Template cepat disimpan.');
+        }
+        saveQuickPresets(true);
+        resetQuickPresetForm();
+    }
+
+    function deleteQuickPreset(id) {
+        quickPresets = quickPresets.filter(p => p.id !== id);
+        saveQuickPresets(true);
+        showToast('Template cepat dihapus.');
+    }
+
+    loadQuickPresets();
+    renderQuickPresetButtons();
 
     let touchStartX = 0;
     const calSection = $('calendarSection');
@@ -1662,6 +1879,7 @@
                     appData: JSON.parse(JSON.stringify(appData)),
                     profile: { ...profile },
                     uiSettings: { ...uiSettings },
+                    quickPresets: JSON.parse(JSON.stringify(quickPresets)),
                     syncRev: rev,
                     updatedAt: new Date().toISOString()
                 };
@@ -1800,6 +2018,10 @@
                         };
                         if (d.uiSettings && typeof d.uiSettings === 'object') {
                             applyUiSettings(d.uiSettings, false);
+                        }
+                        if (Array.isArray(d.quickPresets) && d.quickPresets.length > 0) {
+                            quickPresets = d.quickPresets;
+                            saveQuickPresets(false);
                         }
                     } else {
                         appData = {};
